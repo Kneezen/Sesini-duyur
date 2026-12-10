@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sesini Duyur. | Team Orbit</title>
+<meta name="description" content="TEDÜ öğrencilerinin okulla ilgili şikayet ve önerilerini bıraktığı, başkalarının notlarını görüp 'Ben de' diyebildiği kampanya duvarı.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, friendly campus poster; short sentences, "sen" dili.
+   IDEA: a campus notice board where you pin your own note next to others'.
+   PICTURE: a big megaphone shouting sound rings, then pinned sticky notes.
+   COLOUR/TYPE: sticker yellow field, ink black, coral accent; Archivo Black + Rubik.
+   LAYOUT: yellow hero with form card, then the wall, then how it works. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf5,#15130f);--ink:light-dark(#151412,#f6f1e4);--mute:light-dark(#5b574e,#b9b2a2);
+--yel:#ffd60a;--yelInk:#151412;--cor:#ff4d2e;--card:light-dark(#ffffff,#211e18);--line:light-dark(#e6e0cf,#3a352b);
+--n1:light-dark(#fff3a8,#4a4120);--n2:light-dark(#ffd9cf,#4a2a22);--n3:light-dark(#d4ecff,#1f3445);--n4:light-dark(#d9f5d6,#203a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--yel);color:var(--yelInk);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
+.tag{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}.orb{width:30px;height:30px}
+.lang{display:flex;border:2px solid var(--yelInk);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;padding:6px 14px;min-height:36px;cursor:pointer;font-weight:700;color:var(--yelInk)}
+.lang button[aria-pressed=true]{background:var(--yelInk);color:var(--yel)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.title{font-size:clamp(56px,10vw,128px);letter-spacing:-.02em}
+.title span{color:var(--cor)}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:34ch;margin:18px 0 22px;font-weight:500}
+.counts{display:flex;flex-wrap:wrap;gap:10px}.count{display:inline-flex;align-items:baseline;gap:8px;background:var(--yelInk);color:var(--yel);padding:10px 16px;border-radius:14px;transform:rotate(-2deg)}.count.c2{background:#fff;color:var(--yelInk);transform:rotate(1.5deg)}.count.c3{background:var(--cor);color:#fff;transform:rotate(-1deg)}
+.count b{font:400 28px/1 "Archivo Black",sans-serif}
+.mega{width:100%;max-width:460px;height:auto;display:block;margin-top:18px}
+.ring{fill:none;stroke:var(--yelInk);stroke-width:7;stroke-linecap:round;animation:ring 1.6s ease-out infinite;transform-origin:288px 141px;opacity:0}
+.ring:nth-of-type(2){animation-delay:.4s}.ring:nth-of-type(3){animation-delay:.8s}
+@keyframes ring{0%{opacity:0;transform:scale(.7)}30%{opacity:1}100%{opacity:0;transform:scale(1.15)}}
+
+.form{background:var(--card);color:var(--ink);border:3px solid var(--yelInk);border-radius:22px;padding:clamp(18px,2.5vw,28px);box-shadow:10px 10px 0 var(--yelInk);position:relative}
+.form h2{font-size:28px;margin-bottom:6px}
+.form p.hint{margin:0 0 16px;color:var(--mute);font-size:15px}
+label.l,.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+textarea,select,input[type=text]{width:100%;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
+.cc{text-align:right;font-size:13px;color:var(--mute);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;font-weight:500;font-size:15px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.hp{position:absolute;left:-9999px}
+.send{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--cor);color:#fff;font:400 20px "Archivo Black",sans-serif;cursor:pointer;transition:transform .15s}
+.send:hover{transform:translateY(-2px)}.send:disabled{opacity:.6;cursor:wait}
+.err{color:var(--cor);font-weight:700;font-size:14px;min-height:20px;margin-top:8px}
+.done{text-align:center;padding:24px 6px}
+.done svg{width:120px;height:120px}
+.done h2{font-size:34px;margin:10px 0}
+.again{margin-top:14px;border:2px solid var(--ink);background:none;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
+.priv{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}.mega{max-width:300px}}
+@media(max-width:600px){.mega{max-width:190px;margin:12px 0 -8px auto}}
+@media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+ <div class="wrap">
+  <div class="top">
+   <div class="tag"><svg class="orb" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 16 16)"/><circle cx="16" cy="16" r="5" fill="#ff4d2e"/><circle cx="28" cy="10.5" r="2.6" fill="currentColor"/></svg><span data-t="tag">Team Orbit · Öğrenci Temsilciliği adayı</span></div>
+   <div class="lang" role="group" aria-label="Dil / Language">
+    <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+   </div>
+  </div>
+  <div class="heroGrid">
+   <div>
+    <h1 class="title">Sesini<br>Duyur<span>.</span></h1>
+    <p class="lead" data-t="lead">Seni duyuyoruz, seni dinliyoruz. Okulda seni ne rahatsız ediyorsa yaz. Topladığımız sesleri rektörlüğe biz taşıyalım, sorunlarını hep beraber çözelim.</p>
+    <div class="counts" aria-live="polite"><div class="count"><b id="total">0</b><span data-t="voices">ses toplandı</span></div></div>
+    <svg class="mega" viewBox="0 0 460 300" aria-hidden="true">
+     <path class="ring" d="M323.4 98.9 A55 55 0 0 1 323.4 183.1"/><path class="ring" d="M349.1 68.2 A95 95 0 0 1 349.1 213.8"/><path class="ring" d="M374.8 37.6 A135 135 0 0 1 374.8 244.4"/>
+     <g transform="rotate(-12 200 160)">
+      <rect x="40" y="128" width="56" height="70" rx="12" fill="#151412"/>
+      <path d="M92 120 L270 52 Q290 46 290 66 L290 254 Q290 274 270 268 L92 206 Z" fill="#ff4d2e" stroke="#151412" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M110 130 L260 76" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
+      <ellipse cx="290" cy="160" rx="22" ry="106" fill="#151412"/>
+      <ellipse cx="290" cy="160" rx="10" ry="88" fill="#3a352b"/>
+      <path d="M120 208 L132 262 Q136 276 150 272 L166 268 Q176 264 174 252 L164 212" fill="#151412"/>
+     </g>
+    </svg>
+   </div>
+
+   <section class="form" aria-labelledby="fh">
+    <form id="f" novalidate>
+     <h2 id="fh" data-t="fTitle">Notunu bırak</h2>
+     <p class="hint" data-t="fHint">İsim yazmak zorunda değilsin. Kısa ve net yaz: sorun ne, nerede?</p>
+     <label class="l" for="txt" data-t="fWhat">Neyi değiştirmek istersin?</label>
+     <textarea id="txt" maxlength="600" data-tp="fPh" placeholder="Örn: Sınav haftasında kütüphanede hiç boş masa kalmıyor..."></textarea>
+     <div class="cc"><span id="cc">0</span>/600</div>
+     <div class="l" data-t="fCat">Konu</div>
+     <div class="chips" id="cats" role="group" aria-label="Konu"></div>
+     <div class="row2">
+      <div><label class="l" for="fac" data-t="fFac">Fakülte</label>
+       <select id="fac"></select></div>
+      <div><label class="l" for="nick" data-t="fNick">Takma ad (isteğe bağlı)</label>
+       <input type="text" id="nick" maxlength="30" autocomplete="off"></div>
+     </div>
+     <input class="hp" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+     <button class="send" id="send" type="submit" data-t="fSend">Sesimi gönder</button>
+     <div class="err" id="err" role="alert"></div>
+     <p class="priv" data-t="fPriv">Notlar ekip tarafından okunur. Hakaret içeren ya da birini isim vererek hedef alan notlar yayınlanmaz.</p>
+    </form>
+    <div class="done" id="done" hidden>
+     <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#ffd60a" stroke="#151412" stroke-width="5"/><path d="M36 62 L53 78 L86 42" fill="none" stroke="#151412" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+     <h2 data-t="dTitle">Duyduk!</h2>
+     <p data-t="dText">Notun ekibe ulaştı. Ekip okuduktan sonra duvarda görünebilir.</p>
+     <button type="button" class="again" id="again" data-t="dAgain">Bir not daha yaz</button>
+    </div>
+   </section>
+  </div>
+ </div>
+</header>
+
+<style>
+.wallHead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.wallHead h2{font-size:clamp(34px,5vw,52px)}
+.wallHead p{margin:6px 0 0;color:var(--mute);max-width:52ch}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools select{width:auto;min-height:44px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:12px}
+.filters .chip{flex:none}
+.demo{font-size:13px;color:var(--mute);margin:0 0 14px}
+.wall{columns:4 250px;column-gap:22px}
+.note{break-inside:avoid;margin:0 0 22px;padding:26px 20px 16px;border-radius:4px 4px 18px 4px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));transition:transform .2s}
+.note:hover{transform:rotate(0) scale(1.02)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
+.badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.note .cat,.st{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px}.st{background:#1f9d55;color:#fff}
+.note p{margin:0 0 14px;font-size:17px;overflow-wrap:anywhere;white-space:pre-line}
+.note .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.me{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:transparent;border-radius:99px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer}
+.me[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.me svg{width:16px;height:16px}
+.wall.isEmpty{columns:auto}
+.empty{padding:44px 20px;text-align:center;border:3px dashed var(--line);border-radius:18px;color:var(--mute);font-size:18px}
+.empty b{display:block;font:400 26px/1.1 "Archivo Black",sans-serif;color:var(--ink);margin-bottom:8px}
+.empty a{display:inline-block;margin-top:16px;background:var(--cor);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.more{display:block;margin:10px auto 0;border:2px solid var(--ink);background:none;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;cursor:pointer}
+</style>
+<main class="band" id="duvar">
+ <div class="wrap">
+  <div class="wallHead">
+   <div><h2 data-t="wTitle">Ses duvarı</h2>
+    <p data-t="wText">Başkalarının bıraktığı notlar. Sen de yaşıyorsan "Ben de" de; en çok ses alanlar önce taşınır.</p></div>
+   <div class="tools">
+    <label for="sort" class="vh" data-t="wSort" style="font-weight:700;font-size:14px">Sırala</label>
+    <select id="sort"><option value="new" data-t="sNew">En yeni</option><option value="top" data-t="sTop">En çok "Ben de"</option></select>
+   </div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filtre"></div>
+  <p class="demo" id="demo" hidden data-t="demo">Bunlar örnek notlar. Site tabloya bağlanınca gerçek notlar burada görünecek.</p>
+  <div class="wall" id="wall" aria-live="polite"></div>
+  <button class="more" id="more" hidden data-t="more">Daha fazla göster</button>
+ </div>
+</main>
+
+<style>
+.how{background:var(--ink);color:var(--bg)}
+.how h2{font-size:clamp(30px,4vw,44px);margin-bottom:26px;color:var(--yel)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.step{border-top:4px solid var(--yel);padding-top:16px}
+.step h3{font-size:22px;margin-bottom:8px}
+.step p{margin:0;opacity:.85}
+.foot{font-size:14px;color:var(--mute)}
+.foot p{margin:0 0 8px;max-width:80ch}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band how">
+ <div class="wrap">
+  <h2 data-t="hTitle">Notun nereye gidiyor?</h2>
+  <div class="steps">
+   <div class="step"><h3 data-t="s1h">Sen yazarsın</h3><p data-t="s1p">Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.</p></div>
+   <div class="step"><h3 data-t="s2h">Biz okuruz</h3><p data-t="s2p">Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.</p></div>
+   <div class="step"><h3 data-t="s3h">Birlikte çözeriz</h3><p data-t="s3p">Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.</p></div>
+  </div>
+ </div>
+</section>
+<footer class="band foot">
+ <div class="wrap">
+  <p data-t="f1">Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.</p>
+  <p data-t="f2">Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.</p>
+ </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+{
+// Adres config.js dosyasında. Boş kalırsa site örnek notlarla çalışır.
+const API = String(window.SD_API || "").trim();
+
+const CATS = ["Kampüs","Yemek","Dersler","Kütüphane","Ulaşım","Ücretler","Sosyal hayat","Diğer"];
+const FACS = ["Eğitim","Mühendislik","İktisadi ve İdari Bilimler","Mimarlık","Fen-Edebiyat","Dil Okulu / Ortak Çekirdek"];
+const T = {
+ tr:{tag:"Team Orbit · Öğrenci Temsilciliği adayı",lead:"Seni duyuyoruz, seni dinliyoruz. Okulda seni ne rahatsız ediyorsa yaz. Topladığımız sesleri rektörlüğe biz taşıyalım, sorunlarını hep beraber çözelim.",voices:"ses toplandı",
+  fTitle:"Notunu bırak",fHint:"İsim yazmak zorunda değilsin. Kısa ve net yaz: sorun ne, nerede?",fWhat:"Neyi değiştirmek istersin?",fPh:"Örn: Sınav haftasında kütüphanede hiç boş masa kalmıyor...",
+  fCat:"Konu",fFac:"Fakülte",fNick:"Takma ad (isteğe bağlı)",fSend:"Sesimi gönder",fPriv:"Notlar ekip tarafından okunur. Hakaret içeren ya da birini isim vererek hedef alan notlar yayınlanmaz.",
+  dTitle:"Duyduk!",dText:"Notun ekibe ulaştı. Ekip okuduktan sonra duvarda görünebilir.",dAgain:"Bir not daha yaz",
+  wTitle:"Ses duvarı",wText:"Başkalarının bıraktığı notlar. Sen de yaşıyorsan \"Ben de\" de; en çok ses alanlar önce taşınır.",wSort:"Sırala",sNew:"En yeni",sTop:"En çok \"Ben de\"",
+  demo:"Bunlar örnek notlar. Site tabloya bağlanınca gerçek notlar burada görünecek.",more:"Daha fazla göster",all:"Hepsi",me:"Ben de",empty:"Bu konuda henüz not yok. İlk yazan sen ol!",emptyAllT:"Duvar seni bekliyor",emptyAll:"Gelen notları ekip okuyor, onaylananlar burada görünecek.",emptyBtn:"İlk notu sen bırak",loadErr:"Notlar şu an yüklenemedi. Biraz sonra tekrar dene.",
+  hTitle:"Notun nereye gidiyor?",s1h:"Sen yazarsın",s1p:"Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.",s2h:"Biz okuruz",s2p:"Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.",
+  s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},
+  f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",
+  eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
+  cats:CATS,facs:FACS},
+ en:{tag:"Team Orbit · Student Representative candidates",lead:"We hear you, we listen. Tell us what bothers you on campus. We will carry your voice to the rector's office and solve your problems together.",voices:"voices collected",
+  fTitle:"Leave your note",fHint:"No name needed. Keep it short and clear: what is the problem, and where?",fWhat:"What would you like to change?",fPh:"E.g. There are no free desks in the library during exam week...",
+  fCat:"Topic",fFac:"Faculty",fNick:"Nickname (optional)",fSend:"Send my voice",fPriv:"The team reads every note. Notes with insults or that name and target someone will not be published.",
+  dTitle:"We heard you!",dText:"Your note reached the team. It may appear on the wall after the team reads it.",dAgain:"Write another note",
+  wTitle:"The voice wall",wText:"Notes from other students. If it happens to you too, press \"Me too\". The ones with the most voices go up first.",wSort:"Sort",sNew:"Newest",sTop:"Most \"Me too\"",
+  demo:"These are sample notes. Real notes will show here once the site is connected.",more:"Show more",all:"All",me:"Me too",empty:"No notes on this topic yet. Be the first!",emptyAllT:"The wall is waiting for you",emptyAll:"The team reads every note; approved ones will show here.",emptyBtn:"Leave the first note",loadErr:"Notes could not load right now. Please try again soon.",
+  hTitle:"Where does your note go?",s1h:"You write",s1p:"Your note goes straight to the team's sheet. Nobody sees your name.",s2h:"We read",s2p:"We read every note, sort it by topic and group similar problems.",
+  s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},
+  f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",
+  eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",anon:"Anonymous",facPick:"Choose (optional)",
+  cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Engineering","Economics & Admin. Sciences","Architecture","Arts & Sciences","Language School / Common Core"]}
+};
+const SAMPLE = [
+ {id:"s1",cat:"Kütüphane",text:"Sınav haftasında kütüphanede boş masa bulmak imkansız. Açılış saatleri uzatılabilir mi?",fac:"Eğitim",nick:"",likes:41,date:"2026-12-09"},
+ {id:"s2",cat:"Yemek",text:"Yemekhanede vejetaryen seçenek çok az, her gün aynı şey çıkıyor.",fac:"Mühendislik",nick:"mercimekçi",likes:28,date:"2026-12-09"},
+ {id:"s3",status:"Çözüldü",cat:"Ulaşım",text:"Akşam son servis çok erken kalkıyor, geç biten dersten sonra eve dönmek zor.",fac:"Mimarlık",nick:"",likes:35,date:"2026-12-08"},
+ {id:"s4",cat:"Kampüs",text:"B blokta prizler yetmiyor, laptopla ders dinlerken şarj bitiyor.",fac:"İktisadi ve İdari Bilimler",nick:"şarjım%3",likes:19,date:"2026-12-08"},
+ {id:"s5",cat:"Dersler",text:"Bazı derslerin sınav tarihleri çok geç açıklanıyor, plan yapamıyoruz.",fac:"Fen-Edebiyat",nick:"",likes:23,date:"2026-12-07"},
+ {id:"s6",cat:"Sosyal hayat",text:"Kulüp etkinlikleri için yer bulmak çok zor, oda rezervasyonu daha kolay olmalı.",fac:"Eğitim",nick:"kulüpçü",likes:12,date:"2026-12-07"},
+ {id:"s7",cat:"Ücretler",text:"Kafelerdeki fiyatlar her dönem artıyor, öğrenci menüsü olsa güzel olur.",fac:"Mühendislik",nick:"",likes:30,date:"2026-12-06"},
+ {id:"s8",cat:"Diğer",text:"International students need more information in English on notice boards.",fac:"Mühendislik",nick:"Ali",likes:9,date:"2026-12-06"}
+];
+const NOTES = ["var(--n1)","var(--n2)","var(--n3)","var(--n4)"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+let lang = store.get("sd-lang","tr"), cat = "", filter = "", shown = 24, items = [], total = 0;
+let liked = new Set(store.get("sd-liked",[]));
+
+function catLabel(c){const i=CATS.indexOf(c);return i<0?c:T[lang].cats[i]}
+function facLabel(f){const i=FACS.indexOf(f);return i<0?f:T[lang].facs[i]}
+
+function applyLang(){
+ const t=T[lang];document.documentElement.lang=lang;
+ document.querySelectorAll("[data-t]").forEach(el=>{if(t[el.dataset.t])el.textContent=t[el.dataset.t]});
+ $("#txt").placeholder=t.fPh;
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ const fv=$("#fac").value;
+ $("#fac").innerHTML=`<option value="">${esc(t.facPick)}</option>`+FACS.map(f=>`<option value="${esc(f)}">${esc(facLabel(f))}</option>`).join("");
+ $("#fac").value=fv;
+ $("#cats").innerHTML=CATS.map(c=>`<button type="button" class="chip" data-c="${esc(c)}" aria-pressed="${c===cat}">${esc(catLabel(c))}</button>`).join("");
+ $("#filters").innerHTML=[""].concat(CATS).map(c=>`<button type="button" class="chip" data-f="${esc(c)}" aria-pressed="${c===filter}">${esc(c?catLabel(c):t.all)}</button>`).join("");
+ render();
+}
+
+function render(){
+ const t=T[lang];
+ const loc=lang==="tr"?"tr-TR":"en-GB";$("#total").textContent=total.toLocaleString(loc);
+ let list=items.filter(n=>!filter||n.cat===filter);
+ list=$("#sort").value==="top"?[...list].sort((a,b)=>b.likes-a.likes):list;
+ if(!list.length){$("#wall").classList.add("isEmpty");$("#wall").innerHTML=filter?`<div class="empty">${esc(t.empty)}</div>`:`<div class="empty"><b>${esc(t.emptyAllT)}</b>${esc(t.emptyAll)}<br><a href="#fh">${esc(t.emptyBtn)}</a></div>`;$("#more").hidden=true;return}
+ $("#wall").classList.remove("isEmpty");
+ $("#wall").innerHTML=list.slice(0,shown).map((n,i)=>{
+  const on=liked.has(n.id);
+  const who=[n.nick||t.anon,n.fac?facLabel(n.fac):""].filter(Boolean).join(" · ");
+  return `<article class="note" style="background:${NOTES[i%4]};--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">
+   <div class="badges"><span class="cat">${esc(catLabel(n.cat)||t.all)}</span>${t.st[n.status]?`<span class="st">${esc(t.st[n.status])}</span>`:""}</div>
+   <p>${esc(n.text)}</p>
+   <div class="meta"><span>${esc(who)}</span>
+   <button type="button" class="me" data-id="${esc(n.id)}" aria-pressed="${on}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9 L3 15 M3 9 Q6 8 7 4 Q7.5 1 9.5 2 Q10.5 3 10 6 L14 6 Q15.5 6.5 15 8 L13.5 13.5 Q13 15 11.5 15 L6 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t.me)} <b>${Number(n.likes)||0}</b></button></div>
+  </article>`}).join("");
+ $("#more").hidden=list.length<=shown;
+}
+
+async function load(){
+ if(!API){items=SAMPLE;total=SAMPLE.length*17;$("#demo").hidden=false;applyLang();return}
+ try{
+  const r=await fetch(API);const d=await r.json();
+  items=(d.items||[]).map(n=>({...n,likes:Number(n.likes)||0}));total=Number(d.total)||0;
+ }catch(e){$("#wall").classList.add("isEmpty");$("#wall").innerHTML=`<div class="empty">${esc(T[lang].loadErr)}</div>`}
+ applyLang();
+}
+
+function post(body){return fetch(API,{method:"POST",body:JSON.stringify(body)})}
+
+document.addEventListener("click",e=>{
+ const l=e.target.closest("[data-lang]");if(l){lang=l.dataset.lang;store.set("sd-lang",lang);applyLang();return}
+ const c=e.target.closest("[data-c]");if(c){cat=cat===c.dataset.c?"":c.dataset.c;document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));$("#err").textContent="";return}
+ const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=24;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));render();return}
+ const m=e.target.closest(".me");
+ if(m){const id=m.dataset.id;if(liked.has(id))return;const n=items.find(x=>x.id===id);if(!n)return;
+  n.likes++;liked.add(id);store.set("sd-liked",[...liked]);render();if(API)post({action:"like",id}).catch(()=>{});return}
+});
+$("#more").addEventListener("click",()=>{shown+=24;render()});
+$("#sort").addEventListener("change",render);
+$("#txt").addEventListener("input",e=>{$("#cc").textContent=e.target.value.length;store.set("sd-draft",e.target.value)});
+$("#again").addEventListener("click",()=>{$("#done").hidden=true;$("#f").hidden=false;$("#txt").focus()});
+
+$("#f").addEventListener("submit",async e=>{
+ e.preventDefault();const t=T[lang];const text=$("#txt").value.trim();
+ if(text.length<5){$("#err").textContent=t.eShort;$("#txt").focus();return}
+ if(!cat){$("#err").textContent=t.eCat;return}
+ $("#err").textContent="";$("#send").disabled=true;
+ const body={text,cat,fac:$("#fac").value,nick:$("#nick").value.trim(),website:$("#website").value};
+ try{
+  if(API){const r=await post(body);const d=await r.json().catch(()=>({ok:true}));if(d.ok===false)throw new Error("x")}
+  total++;$("#txt").value="";$("#cc").textContent="0";store.set("sd-draft","");cat="";
+  document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("#f").hidden=true;$("#done").hidden=false;render();
+ }catch(err){$("#err").textContent=t.eSend}
+ $("#send").disabled=false;
+});
+
+const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
+applyLang();load();
+}
+</script>
+</body>
+</html>
