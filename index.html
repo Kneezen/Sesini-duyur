@@ -70,13 +70,27 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .again{margin-top:14px;border:2px solid var(--ink);background:none;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:700;cursor:pointer}
 .priv{font-size:13px;color:var(--mute);margin-top:12px}
 @media(max-width:860px){.heroGrid{grid-template-columns:minmax(0,1fr)}.mega{max-width:300px}}
-@media(max-width:600px){.mega{max-width:190px;margin:12px 0 -8px auto}}
+@media(max-width:600px){
+ .top{flex-wrap:nowrap;margin-bottom:18px}.tag{white-space:nowrap}
+ .heroGrid{gap:28px}.heroGrid>div:first-child{position:relative}
+ .title{font-size:clamp(52px,16vw,72px)}
+ .mega{position:absolute;right:-12px;top:-6px;width:42%;max-width:170px;margin:0}
+ .lead{margin:14px 0 16px;font-size:17px}
+ .form{box-shadow:6px 6px 0 var(--yelInk);margin-right:6px;padding:18px 16px}
+ .form h2{font-size:26px}
+ textarea{min-height:110px}
+ .chip{padding:7px 12px;font-size:15px}
+}
+@media(max-width:400px){.tagRest{display:none}}
+.fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:20;background:var(--cor);color:#fff;border:3px solid var(--yelInk);border-radius:99px;padding:12px 22px;min-height:50px;font:400 17px "Archivo Black",sans-serif;box-shadow:4px 4px 0 var(--yelInk);text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .2s}
+.fab[aria-hidden=true]{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
+@media(min-width:861px){.fab{display:none}}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band hero">
  <div class="wrap">
   <div class="top">
-   <div class="tag"><svg class="orb" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 16 16)"/><circle cx="16" cy="16" r="5" fill="#ff4d2e"/><circle cx="28" cy="10.5" r="2.6" fill="currentColor"/></svg><span data-t="tag">Team Orbit · Öğrenci Temsilciliği adayı</span></div>
+   <div class="tag"><svg class="orb" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="16" rx="14" ry="6" fill="none" stroke="currentColor" stroke-width="2.4" transform="rotate(-25 16 16)"/><circle cx="16" cy="16" r="5" fill="#ff4d2e"/><circle cx="28" cy="10.5" r="2.6" fill="currentColor"/></svg><span>Team Orbit</span><span class="tagRest" data-t="tagRest"> · Öğrenci Temsilciliği adayı</span></div>
    <div class="lang" role="group" aria-label="Dil / Language">
     <button type="button" data-lang="tr" aria-pressed="true">TR</button>
     <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -156,6 +170,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .empty a{display:inline-block;margin-top:16px;background:var(--cor);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
 .more{display:block;margin:10px auto 0;border:2px solid var(--ink);background:none;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;cursor:pointer}
 </style>
+<a class="fab" id="fab" href="#fh" aria-hidden="true" tabindex="-1" data-t="fab">Notunu bırak</a>
 <main class="band" id="duvar">
  <div class="wrap">
   <div class="wallHead">
@@ -180,7 +195,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .step{border-top:4px solid var(--yel);padding-top:16px}
 .step h3{font-size:22px;margin-bottom:8px}
 .step p{margin:0;opacity:.85}
-.foot{font-size:14px;color:var(--mute)}
+.foot{font-size:14px;color:var(--mute)}@media(max-width:860px){.foot{padding-bottom:96px}}
 .foot p{margin:0 0 8px;max-width:80ch}
 @media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -230,8 +245,8 @@ const API = String(window.SD_API || "").trim();
 const CATS = ["Kampüs","Yemek","Dersler","Kütüphane","Ulaşım","Ücretler","Sosyal hayat","Diğer"];
 const FACS = ["Eğitim","Fen-Edebiyat","İktisadi ve İdari Bilimler","Mimarlık ve Tasarım","Mühendislik","Dil Okulu / Ortak Çekirdek"];
 const T = {
- tr:{tag:"Team Orbit · Öğrenci Temsilciliği adayı",lead:"Seni duyuyoruz, seni dinliyoruz. Okulda seni ne rahatsız ediyorsa yaz. Topladığımız sesleri rektörlüğe biz taşıyalım, sorunlarını hep beraber çözelim.",voices:"ses toplandı",
-  fTitle:"Notunu bırak",fHint:"İsim yazmak zorunda değilsin. Kısa ve net yaz: sorun ne, nerede?",fWhat:"Neyi değiştirmek istersin?",fPh:"Örn: Sınav haftasında kütüphanede hiç boş masa kalmıyor...",
+ tr:{tagRest:" · Öğrenci Temsilciliği adayı",lead:"Seni duyuyoruz, seni dinliyoruz. Okulda seni ne rahatsız ediyorsa yaz. Topladığımız sesleri rektörlüğe biz taşıyalım, sorunlarını hep beraber çözelim.",voices:"ses toplandı",
+  fTitle:"Notunu bırak",fab:"Notunu bırak",fHint:"İsim yazmak zorunda değilsin. Kısa ve net yaz: sorun ne, nerede?",fWhat:"Neyi değiştirmek istersin?",fPh:"Örn: Sınav haftasında kütüphanede hiç boş masa kalmıyor...",
   fCat:"Konu",fFac:"Fakülte",fNick:"Takma ad (isteğe bağlı)",fSend:"Sesimi gönder",fPriv:"Notlar ekip tarafından okunur. Hakaret içeren ya da birini isim vererek hedef alan notlar yayınlanmaz.",
   dTitle:"Duyduk!",dText:"Notun ekibe ulaştı. Ekip okuduktan sonra duvarda görünebilir.",dAgain:"Bir not daha yaz",
   wTitle:"Ses duvarı",wText:"Başkalarının bıraktığı notlar. Sen de yaşıyorsan \"Ben de\" de; en çok ses alanlar önce taşınır.",wSort:"Sırala",sNew:"En yeni",sTop:"En çok \"Ben de\"",
@@ -241,8 +256,8 @@ const T = {
   f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",
   eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
   cats:CATS,facs:FACS},
- en:{tag:"Team Orbit · Student Representative candidates",lead:"We hear you, we listen. Tell us what bothers you on campus. We will carry your voice to the rector's office and solve your problems together.",voices:"voices collected",
-  fTitle:"Leave your note",fHint:"No name needed. Keep it short and clear: what is the problem, and where?",fWhat:"What would you like to change?",fPh:"E.g. There are no free desks in the library during exam week...",
+ en:{tagRest:" · Student Representative candidates",lead:"We hear you, we listen. Tell us what bothers you on campus. We will carry your voice to the rector's office and solve your problems together.",voices:"voices collected",
+  fTitle:"Leave your note",fab:"Leave a note",fHint:"No name needed. Keep it short and clear: what is the problem, and where?",fWhat:"What would you like to change?",fPh:"E.g. There are no free desks in the library during exam week...",
   fCat:"Topic",fFac:"Faculty",fNick:"Nickname (optional)",fSend:"Send my voice",fPriv:"The team reads every note. Notes with insults or that name and target someone will not be published.",
   dTitle:"We heard you!",dText:"Your note reached the team. It may appear on the wall after the team reads it.",dAgain:"Write another note",
   wTitle:"The voice wall",wText:"Notes from other students. If it happens to you too, press \"Me too\". The ones with the most voices go up first.",wSort:"Sort",sNew:"Newest",sTop:"Most \"Me too\"",
@@ -345,6 +360,8 @@ $("#f").addEventListener("submit",async e=>{
  $("#send").disabled=false;
 });
 
+try{const fab=$("#fab");new IntersectionObserver(es=>{const v=es.some(x=>x.isIntersecting);fab.setAttribute("aria-hidden",v);fab.tabIndex=v?-1:0}).observe($(".form"))}catch(e){}
+$("#fab").addEventListener("click",e=>{e.preventDefault();$(".form").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const t=$("#txt");if(t&&!$("#f").hidden)t.focus({preventScroll:true})},500)});
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
 }
