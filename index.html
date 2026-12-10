@@ -263,7 +263,7 @@ const T = {
   hTitle:"Notun nereye gidiyor?",s1h:"Sen yazarsın",s1p:"Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.",s2h:"Biz okuruz",s2p:"Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.",
   s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},igTitle:"Bizi takip et",igText:"Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.",
   f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",
-  eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
+  eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",eRate:"Kısa sürede çok not gönderdin. Birkaç dakika sonra tekrar dene.",eDup:"Bu not zaten gönderilmiş, teşekkürler!",eBusy:"Şu an çok yoğunuz, biraz sonra tekrar dene.",eLinks:"Lütfen notuna en fazla bir link ekle.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
   cats:CATS,facs:FACS},
  en:{tagRest:" · Student Representative candidates",lead:"We hear you, we listen. Tell us what bothers you on campus. We will carry your voice to the rector's office and solve your problems together.",voices:"voices collected",
   fTitle:"Leave your note",fab:"Leave a note",fHint:"No name needed. Keep it short and clear: what is the problem, and where?",fWhat:"What would you like to change?",fPh:"E.g. There are no free desks in the library during exam week...",
@@ -274,7 +274,7 @@ const T = {
   hTitle:"Where does your note go?",s1h:"You write",s1p:"Your note goes straight to the team's sheet. Nobody sees your name.",s2h:"We read",s2p:"We read every note, sort it by topic and group similar problems.",
   s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
   f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",
-  eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",anon:"Anonymous",facPick:"Choose (optional)",
+  eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",eRate:"You sent several notes in a short time. Please try again in a few minutes.",eDup:"This note was already sent, thank you!",eBusy:"We are very busy right now, please try again soon.",eLinks:"Please add at most one link to your note.",anon:"Anonymous",facPick:"Choose (optional)",
   cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Arts & Sciences","Economics & Admin. Sciences","Architecture & Design","Engineering","Language School / Common Core"]}
 };
 const SAMPLE = [
@@ -294,6 +294,9 @@ const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(
 
 let lang = store.get("sd-lang","tr"), cat = "", filter = "", shown = 24, items = [], total = 0;
 let liked = new Set(store.get("sd-liked",[]));
+const T0 = Date.now();
+let cid = store.get("sd-cid","");
+if(!cid){cid=(Math.random().toString(36).slice(2)+Date.now().toString(36)).slice(0,24);store.set("sd-cid",cid)}
 
 function catLabel(c){const i=CATS.indexOf(c);return i<0?c:T[lang].cats[i]}
 function facLabel(f){const i=FACS.indexOf(f);return i<0?f:T[lang].facs[i]}
@@ -340,7 +343,7 @@ async function load(){
  applyLang();
 }
 
-function post(body){return fetch(API,{method:"POST",body:JSON.stringify(body)})}
+function post(body){return fetch(API,{method:"POST",body:JSON.stringify({...body,cid})})}
 
 document.addEventListener("click",e=>{
  const l=e.target.closest("[data-lang]");if(l){lang=l.dataset.lang;store.set("sd-lang",lang);applyLang();return}
@@ -360,13 +363,13 @@ $("#f").addEventListener("submit",async e=>{
  if(text.length<5){$("#err").textContent=t.eShort;$("#txt").focus();return}
  if(!cat){$("#err").textContent=t.eCat;return}
  $("#err").textContent="";$("#send").disabled=true;
- const body={text,cat,fac:$("#fac").value,nick:$("#nick").value.trim(),website:$("#website").value};
+ const body={text,cat,fac:$("#fac").value,nick:$("#nick").value.trim(),website:$("#website").value,t:Date.now()-T0};
  try{
-  if(API){const r=await post(body);const d=await r.json().catch(()=>({ok:true}));if(d.ok===false)throw new Error("x")}
+  if(API){const r=await post(body);const d=await r.json().catch(()=>({ok:true}));if(d.ok===false)throw new Error(d.error||"x")}
   total++;$("#txt").value="";$("#cc").textContent="0";store.set("sd-draft","");cat="";
   document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed","false"));
   $("#f").hidden=true;$("#done").hidden=false;render();
- }catch(err){$("#err").textContent=t.eSend}
+ }catch(err){const m=err&&err.message;$("#err").textContent=m==="rate"?t.eRate:m==="dup"?t.eDup:m==="busy"?t.eBusy:m==="links"?t.eLinks:m==="short"?t.eShort:t.eSend}
  $("#send").disabled=false;
 });
 
