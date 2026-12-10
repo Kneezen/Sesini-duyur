@@ -228,7 +228,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 const API = String(window.SD_API || "").trim();
 
 const CATS = ["Kampüs","Yemek","Dersler","Kütüphane","Ulaşım","Ücretler","Sosyal hayat","Diğer"];
-const FACS = ["Eğitim","Mühendislik","İktisadi ve İdari Bilimler","Mimarlık","Fen-Edebiyat","Dil Okulu / Ortak Çekirdek"];
+const FACS = ["Eğitim","Fen-Edebiyat","İktisadi ve İdari Bilimler","Mimarlık ve Tasarım","Mühendislik","Dil Okulu / Ortak Çekirdek"];
 const T = {
  tr:{tag:"Team Orbit · Öğrenci Temsilciliği adayı",lead:"Seni duyuyoruz, seni dinliyoruz. Okulda seni ne rahatsız ediyorsa yaz. Topladığımız sesleri rektörlüğe biz taşıyalım, sorunlarını hep beraber çözelim.",voices:"ses toplandı",
   fTitle:"Notunu bırak",fHint:"İsim yazmak zorunda değilsin. Kısa ve net yaz: sorun ne, nerede?",fWhat:"Neyi değiştirmek istersin?",fPh:"Örn: Sınav haftasında kütüphanede hiç boş masa kalmıyor...",
@@ -251,12 +251,12 @@ const T = {
   s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
   f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",
   eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",anon:"Anonymous",facPick:"Choose (optional)",
-  cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Engineering","Economics & Admin. Sciences","Architecture","Arts & Sciences","Language School / Common Core"]}
+  cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Arts & Sciences","Economics & Admin. Sciences","Architecture & Design","Engineering","Language School / Common Core"]}
 };
 const SAMPLE = [
  {id:"s1",cat:"Kütüphane",text:"Sınav haftasında kütüphanede boş masa bulmak imkansız. Açılış saatleri uzatılabilir mi?",fac:"Eğitim",nick:"",likes:41,date:"2026-12-09"},
  {id:"s2",cat:"Yemek",text:"Yemekhanede vejetaryen seçenek çok az, her gün aynı şey çıkıyor.",fac:"Mühendislik",nick:"mercimekçi",likes:28,date:"2026-12-09"},
- {id:"s3",status:"Çözüldü",cat:"Ulaşım",text:"Akşam son servis çok erken kalkıyor, geç biten dersten sonra eve dönmek zor.",fac:"Mimarlık",nick:"",likes:35,date:"2026-12-08"},
+ {id:"s3",status:"Çözüldü",cat:"Ulaşım",text:"Akşam son servis çok erken kalkıyor, geç biten dersten sonra eve dönmek zor.",fac:"Mimarlık ve Tasarım",nick:"",likes:35,date:"2026-12-08"},
  {id:"s4",cat:"Kampüs",text:"B blokta prizler yetmiyor, laptopla ders dinlerken şarj bitiyor.",fac:"İktisadi ve İdari Bilimler",nick:"şarjım%3",likes:19,date:"2026-12-08"},
  {id:"s5",cat:"Dersler",text:"Bazı derslerin sınav tarihleri çok geç açıklanıyor, plan yapamıyoruz.",fac:"Fen-Edebiyat",nick:"",likes:23,date:"2026-12-07"},
  {id:"s6",cat:"Sosyal hayat",text:"Kulüp etkinlikleri için yer bulmak çok zor, oda rezervasyonu daha kolay olmalı.",fac:"Eğitim",nick:"kulüpçü",likes:12,date:"2026-12-07"},
