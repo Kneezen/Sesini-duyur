@@ -26,6 +26,14 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.note.rv{transform:translateY(34px) rotate(calc(var(--r) * 3))}
+.note.rv.in{transform:rotate(var(--r))}
+.note.rv.in:hover{transform:rotate(0) scale(1.02)}
+.igQr.rv{transform:translateY(30px) rotate(-8deg) scale(.9)}.igQr.rv.in{transform:rotate(2deg)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -320,6 +328,7 @@ function render(){
    <button type="button" class="me" data-id="${esc(n.id)}" aria-pressed="${on}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9 L3 15 M3 9 Q6 8 7 4 Q7.5 1 9.5 2 Q10.5 3 10 6 L14 6 Q15.5 6.5 15 8 L13.5 13.5 Q13 15 11.5 15 L6 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t.me)} <b>${Number(n.likes)||0}</b></button></div>
   </article>`}).join("");
  $("#more").hidden=list.length<=shown;
+ if(typeof reveal==="function")reveal(document.querySelectorAll("#wall .note"),.07);
 }
 
 async function load(){
@@ -363,6 +372,14 @@ $("#f").addEventListener("submit",async e=>{
 
 try{const fab=$("#fab");new IntersectionObserver(es=>{const v=es.some(x=>x.isIntersecting);fab.setAttribute("aria-hidden",v);fab.tabIndex=v?-1:0}).observe($(".form"))}catch(e){}
 $("#fab").addEventListener("click",e=>{e.preventDefault();$(".form").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{const t=$("#txt");if(t&&!$("#f").hidden)t.focus({preventScroll:true})},500)});
+// Kaydırınca beliren öğeler
+let revealIO=null;
+try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObserver" in window){
+ revealIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add("in");revealIO.unobserve(e.target)}},{rootMargin:"0px 0px -5% 0px",threshold:.05});
+ addEventListener("scroll",()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)document.querySelectorAll(".rv:not(.in)").forEach(el=>el.classList.add("in"))},{passive:true});
+}}catch(e){}
+function reveal(els,step){if(!revealIO)return;let i=0;for(const el of els){if(el.classList.contains("in"))continue;el.classList.add("rv");el.style.setProperty("--d",((i++%4)*(step||.08)).toFixed(2)+"s");revealIO.observe(el)}}
+reveal(document.querySelectorAll(".wallHead,.filters,.how h2,.step,.ig h2,.ig p,.igBtn,.igQr,.foot p"),.1);
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
 }
