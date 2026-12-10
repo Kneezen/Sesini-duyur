@@ -194,6 +194,26 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
   </div>
  </div>
 </section>
+<style>
+.ig{background:var(--yel);color:#151412}
+.igGrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
+.ig h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.ig p{margin:0 0 18px;max-width:46ch;font-size:17px;font-weight:500}
+.igBtn{display:inline-block;background:#151412;color:var(--yel);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:12px;font-size:17px}
+.igQr{background:#fff;border:3px solid #151412;border-radius:18px;padding:10px;box-shadow:8px 8px 0 #151412;transform:rotate(2deg)}
+.igQr img{display:block;width:200px;height:auto}
+@media(max-width:600px){.igGrid{grid-template-columns:minmax(0,1fr)}.igQr{justify-self:start}.igQr img{width:160px}}
+</style>
+<section class="band ig" id="instagram">
+ <div class="wrap igGrid">
+  <div>
+   <h2 data-t="igTitle">Bizi takip et</h2>
+   <p data-t="igText">Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.</p>
+   <a class="igBtn" href="https://www.instagram.com/teduteam.orbit/" target="_blank" rel="noopener">@teduteam.orbit</a>
+  </div>
+  <div class="igQr"><img src="instagram-qr.png" width="200" height="230" alt="Team Orbit Instagram hesabının QR kodu (@teduteam.orbit)"></div>
+ </div>
+</section>
 <footer class="band foot">
  <div class="wrap">
   <p data-t="f1">Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.</p>
@@ -217,7 +237,7 @@ const T = {
   wTitle:"Ses duvarı",wText:"Başkalarının bıraktığı notlar. Sen de yaşıyorsan \"Ben de\" de; en çok ses alanlar önce taşınır.",wSort:"Sırala",sNew:"En yeni",sTop:"En çok \"Ben de\"",
   demo:"Bunlar örnek notlar. Site tabloya bağlanınca gerçek notlar burada görünecek.",more:"Daha fazla göster",all:"Hepsi",me:"Ben de",empty:"Bu konuda henüz not yok. İlk yazan sen ol!",emptyAllT:"Duvar seni bekliyor",emptyAll:"Gelen notları ekip okuyor, onaylananlar burada görünecek.",emptyBtn:"İlk notu sen bırak",loadErr:"Notlar şu an yüklenemedi. Biraz sonra tekrar dene.",
   hTitle:"Notun nereye gidiyor?",s1h:"Sen yazarsın",s1p:"Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.",s2h:"Biz okuruz",s2p:"Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.",
-  s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},
+  s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},igTitle:"Bizi takip et",igText:"Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.",
   f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",
   eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
   cats:CATS,facs:FACS},
@@ -228,7 +248,7 @@ const T = {
   wTitle:"The voice wall",wText:"Notes from other students. If it happens to you too, press \"Me too\". The ones with the most voices go up first.",wSort:"Sort",sNew:"Newest",sTop:"Most \"Me too\"",
   demo:"These are sample notes. Real notes will show here once the site is connected.",more:"Show more",all:"All",me:"Me too",empty:"No notes on this topic yet. Be the first!",emptyAllT:"The wall is waiting for you",emptyAll:"The team reads every note; approved ones will show here.",emptyBtn:"Leave the first note",loadErr:"Notes could not load right now. Please try again soon.",
   hTitle:"Where does your note go?",s1h:"You write",s1p:"Your note goes straight to the team's sheet. Nobody sees your name.",s2h:"We read",s2p:"We read every note, sort it by topic and group similar problems.",
-  s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},
+  s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
   f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",
   eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",anon:"Anonymous",facPick:"Choose (optional)",
   cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Engineering","Economics & Admin. Sciences","Architecture","Arts & Sciences","Language School / Common Core"]}
