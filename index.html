@@ -223,7 +223,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .note p{margin:0 0 14px;font-size:17px;overflow-wrap:anywhere;white-space:pre-line}
 .note .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
 .me{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:transparent;border-radius:99px;padding:6px 12px;min-height:40px;font-weight:700;font-size:14px;cursor:pointer}
-.me[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.me[aria-pressed=true]{background:var(--ink);color:var(--bg);cursor:default}
 .me svg{width:16px;height:16px}
 .me.pop{animation:pop .4s ease}
 .me{position:relative}
@@ -438,10 +438,10 @@ document.addEventListener("click",e=>{
  const c=e.target.closest("[data-c]");if(c){cat=cat===c.dataset.c?"":c.dataset.c;document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));$("#err").textContent="";return}
  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=24;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));render();return}
  const m=e.target.closest(".me");
- if(m){const id=m.dataset.id;const n=items.find(x=>x.id===id);if(!n)return;
+ if(m){const id=m.dataset.id;if(liked.has(id))return;const n=items.find(x=>x.id===id);if(!n)return;
   n.likes++;liked.add(id);store.set("sd-liked",[...liked]);render();
   const nb=document.querySelector(`.me[data-id="${CSS.escape(id)}"]`);if(nb){nb.classList.add("pop");setTimeout(()=>nb.classList.remove("pop"),400);const pl=document.createElement("span");pl.className="plus";pl.textContent="+1";nb.appendChild(pl);setTimeout(()=>pl.remove(),800)}
-  if(API)post({action:"like",id}).then(r=>r.json()).then(d=>{if(d&&d.ok===false){n.likes=Math.max(0,n.likes-1);render()}}).catch(()=>{});return}
+  if(API)post({action:"like",id}).then(r=>r.json()).then(d=>{if(d&&d.ok===false&&d.error!=="liked"){n.likes=Math.max(0,n.likes-1);liked.delete(id);store.set("sd-liked",[...liked]);render()}}).catch(()=>{});return}
 });
 $("#more").addEventListener("click",()=>{shown+=24;render()});
 $("#sort").addEventListener("change",render);
