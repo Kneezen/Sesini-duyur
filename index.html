@@ -30,9 +30,10 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .rv.in{opacity:1;transform:none}
 .note.rv{transform:translateY(34px) rotate(calc(var(--r) * 3))}
 .note.rv.in{transform:rotate(var(--r))}
-.note.rv.in:hover{transform:rotate(0) scale(1.02)}
+@media(hover:hover){.note.rv.in:hover{transform:rotate(0) scale(1.02)}}
 .igQr.rv{transform:translateY(30px) rotate(-8deg) scale(.9)}.igQr.rv.in{transform:rotate(2deg)}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}}
+.idle,.idle *{animation-play-state:paused!important}
 
 </style>
 </head>
@@ -216,8 +217,8 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .filters .chip{flex:none}
 .demo{font-size:13px;color:var(--mute);margin:0 0 14px}
 .wall{columns:4 250px;column-gap:22px}
-.note{break-inside:avoid;margin:0 0 22px;padding:26px 20px 16px;border-radius:4px 4px 18px 4px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));transition:transform .2s}
-.note:hover{transform:rotate(0) scale(1.02)}
+.note{break-inside:avoid;contain:layout paint style;margin:0 0 22px;padding:26px 20px 16px;border-radius:4px 4px 18px 4px;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.12);transform:rotate(var(--r));transition:transform .2s}
+@media(hover:hover){.note:hover{transform:rotate(0) scale(1.02)}}
 .note::before{content:"";position:absolute;top:-10px;left:50%;width:84px;height:22px;margin-left:-42px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.08);transform:rotate(-3deg)}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.note .cat,.st{display:inline-block;font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px}.st{background:#1f9d55;color:#fff}
 .note p{margin:0 0 14px;font-size:17px;overflow-wrap:anywhere;white-space:pre-line}
@@ -363,7 +364,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
-let lang = store.get("sd-lang","tr"), cat = "", filter = "", shown = 24, items = [], total = 0;
+let lang = store.get("sd-lang","tr"), cat = "", filter = "", shown = 30, items = [], total = 0;
 let liked = new Set(store.get("sd-liked",[]));
 const T0 = Date.now();
 const seenNotes = new Set();
@@ -403,24 +404,43 @@ function confetti(){
   c.style.background=cols[i%cols.length];c.style.setProperty("--x",Math.cos(a)*d+"px");c.style.setProperty("--y",(Math.sin(a)*d-40)+"px");c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.animationDelay=(Math.random()*.15)+"s";box.appendChild(c)}
  setTimeout(()=>{box.innerHTML=""},1500);
 }
+const CHUNK=30;
+function noteHTML(n,i,t){
+ const on=liked.has(n.id);
+ const who=[n.nick||t.anon,n.fac?facLabel(n.fac):""].filter(Boolean).join(" · ");
+ return `<article class="note" style="background:${NOTES[i%4]};--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">
+   <div class="badges"><span class="cat">${esc(catLabel(n.cat)||t.all)}</span>${t.st[n.status]?`<span class="st">${esc(t.st[n.status])}</span>`:""}</div>
+   <p>${esc(n.text)}</p>
+   <div class="meta"><span>${esc(who)}</span>
+   <button type="button" class="me" data-id="${esc(n.id)}" aria-pressed="${on}"${on?" aria-disabled=\"true\"":""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9 L3 15 M3 9 Q6 8 7 4 Q7.5 1 9.5 2 Q10.5 3 10 6 L14 6 Q15.5 6.5 15 8 L13.5 13.5 Q13 15 11.5 15 L6 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t.me)} <b>${Number(n.likes)||0}</b></button></div>
+  </article>`;
+}
+let curList=[];
+function revealNew(els){
+ if(typeof reveal!=="function")return;const fresh=[];
+ els.forEach(el=>{const b=el.querySelector(".me");const k=b?b.dataset.id:"";if(seenNotes.has(k))el.classList.add("rv","in");else{seenNotes.add(k);fresh.push(el)}});
+ reveal(fresh,.07);
+}
 function render(){
  const t=T[lang];
  const loc=lang==="tr"?"tr-TR":"en-GB";countTo(total,loc);
  let list=items.filter(n=>!filter||n.cat===filter);
  list=$("#sort").value==="top"?[...list].sort((a,b)=>b.likes-a.likes):list;
- if(!list.length){$("#wall").classList.add("isEmpty");$("#wall").innerHTML=filter?`<div class="empty">${esc(t.empty)}</div>`:`<div class="empty"><b>${esc(t.emptyAllT)}</b>${esc(t.emptyAll)}<br><a href="#fh">${esc(t.emptyBtn)}</a></div>`;$("#more").hidden=true;return}
- $("#wall").classList.remove("isEmpty");
- $("#wall").innerHTML=list.slice(0,shown).map((n,i)=>{
-  const on=liked.has(n.id);
-  const who=[n.nick||t.anon,n.fac?facLabel(n.fac):""].filter(Boolean).join(" · ");
-  return `<article class="note" style="background:${NOTES[i%4]};--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">
-   <div class="badges"><span class="cat">${esc(catLabel(n.cat)||t.all)}</span>${t.st[n.status]?`<span class="st">${esc(t.st[n.status])}</span>`:""}</div>
-   <p>${esc(n.text)}</p>
-   <div class="meta"><span>${esc(who)}</span>
-   <button type="button" class="me" data-id="${esc(n.id)}" aria-pressed="${on}"${on?" aria-disabled=\"true\"":""}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 9 L3 15 M3 9 Q6 8 7 4 Q7.5 1 9.5 2 Q10.5 3 10 6 L14 6 Q15.5 6.5 15 8 L13.5 13.5 Q13 15 11.5 15 L6 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>${esc(t.me)} <b>${Number(n.likes)||0}</b></button></div>
-  </article>`}).join("");
+ curList=list;
+ const wall=$("#wall");
+ if(!list.length){wall.classList.add("isEmpty");wall.innerHTML=filter?`<div class="empty">${esc(t.empty)}</div>`:`<div class="empty"><b>${esc(t.emptyAllT)}</b>${esc(t.emptyAll)}<br><a href="#fh">${esc(t.emptyBtn)}</a></div>`;$("#more").hidden=true;return}
+ wall.classList.remove("isEmpty");
+ shown=Math.max(CHUNK,Math.min(shown,list.length));
+ wall.innerHTML=list.slice(0,shown).map((n,i)=>noteHTML(n,i,t)).join("");
  $("#more").hidden=list.length<=shown;
- if(typeof reveal==="function"){const fresh=[];document.querySelectorAll("#wall .note").forEach(el=>{const b=el.querySelector(".me");const k=b?b.dataset.id:"";if(seenNotes.has(k))el.classList.add("rv","in");else{seenNotes.add(k);fresh.push(el)}});reveal(fresh,.07)}
+ revealNew([...wall.children]);
+}
+function more(){
+ const t=T[lang],wall=$("#wall");if(shown>=curList.length)return;
+ const from=shown;shown=Math.min(curList.length,shown+CHUNK);
+ wall.insertAdjacentHTML("beforeend",curList.slice(from,shown).map((n,i)=>noteHTML(n,from+i,t)).join(""));
+ $("#more").hidden=curList.length<=shown;
+ revealNew([...wall.children].slice(from));
 }
 
 async function load(){
@@ -437,14 +457,15 @@ function post(body){return fetch(API,{method:"POST",body:JSON.stringify({...body
 document.addEventListener("click",e=>{
  const l=e.target.closest("[data-lang]");if(l){lang=l.dataset.lang;store.set("sd-lang",lang);applyLang();return}
  const c=e.target.closest("[data-c]");if(c){cat=cat===c.dataset.c?"":c.dataset.c;document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));$("#err").textContent="";return}
- const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=24;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));render();return}
+ const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;shown=30;document.querySelectorAll("[data-f]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.f===filter));render();return}
  const m=e.target.closest(".me");
  if(m){const id=m.dataset.id;if(liked.has(id))return;const n=items.find(x=>x.id===id);if(!n)return;
-  n.likes++;liked.add(id);store.set("sd-liked",[...liked]);render();
-  const nb=document.querySelector(`.me[data-id="${CSS.escape(id)}"]`);if(nb){nb.classList.add("pop");setTimeout(()=>nb.classList.remove("pop"),400);const pl=document.createElement("span");pl.className="plus";pl.textContent="+1";nb.appendChild(pl);setTimeout(()=>pl.remove(),800)}
+  n.likes++;liked.add(id);store.set("sd-liked",[...liked]);
+  const nb=m;nb.setAttribute("aria-pressed","true");nb.setAttribute("aria-disabled","true");const cnt=nb.querySelector("b");if(cnt)cnt.textContent=n.likes;if(nb){nb.classList.add("pop");setTimeout(()=>nb.classList.remove("pop"),400);const pl=document.createElement("span");pl.className="plus";pl.textContent="+1";nb.appendChild(pl);setTimeout(()=>pl.remove(),800)}
   if(API)post({action:"like",id}).catch(()=>{});return}
 });
-$("#more").addEventListener("click",()=>{shown+=24;render()});
+$("#more").addEventListener("click",more);
+try{new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:"600px 0px"}).observe($("#more"))}catch(e){}
 $("#sort").addEventListener("change",render);
 $("#txt").addEventListener("input",e=>{$("#cc").textContent=e.target.value.length;store.set("sd-draft",e.target.value)});
 $("#again").addEventListener("click",()=>{$("#done").hidden=true;$("#f").hidden=false;$("#txt").focus()});
@@ -474,6 +495,7 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObs
 }}catch(e){}
 function reveal(els,step){if(!revealIO)return;let i=0;for(const el of els){if(el.classList.contains("in"))continue;el.classList.add("rv");el.style.setProperty("--d",((i++%4)*(step||.08)).toFixed(2)+"s");revealIO.observe(el)}}
 reveal(document.querySelectorAll(".wallHead,.filters,.how h2,.step,.ig h2,.ig p,.igBtn,.igQr,.foot p"),.1);
+try{const ioIdle=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle("idle",!e.isIntersecting)});document.querySelectorAll(".hero,.mqWrap,.ig").forEach(el=>ioIdle.observe(el))}catch(e){}
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
 }
