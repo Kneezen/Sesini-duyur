@@ -276,6 +276,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .step p{margin:0;opacity:.85}
 .foot{font-size:14px;color:var(--mute)}@media(max-width:860px){.foot{padding-bottom:96px}}
 .foot p{margin:0 0 8px;max-width:80ch}
+.foot .copy{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band how">
@@ -314,6 +315,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
  <div class="wrap">
   <p data-t="f1">Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.</p>
   <p data-t="f2">Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.</p>
+  <p class="copy" data-t="f3">© 2026 Team Orbit. Tüm hakları saklıdır. Bu sitenin tasarımı, içeriği ve kodu Team Orbit'e aittir; izin alınmadan kopyalanamaz, çoğaltılamaz, değiştirilemez veya üçüncü kişiler tarafından kullanılamaz.</p>
  </div>
 </footer>
 
@@ -334,7 +336,7 @@ const T = {
   demo:"Bunlar örnek notlar. Site tabloya bağlanınca gerçek notlar burada görünecek.",more:"Daha fazla göster",all:"Hepsi",me:"Ben de",empty:"Bu konuda henüz not yok. İlk yazan sen ol!",emptyAllT:"Duvar seni bekliyor",emptyAll:"Gelen notları ekip okuyor, onaylananlar burada görünecek.",emptyBtn:"İlk notu sen bırak",loadErr:"Notlar şu an yüklenemedi. Biraz sonra tekrar dene.",
   hTitle:"Notun nereye gidiyor?",s1h:"Sen yazarsın",s1p:"Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.",s2h:"Biz okuruz",s2p:"Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.",
   s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},igTitle:"Bizi takip et",igText:"Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.",
-  f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",
+  f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",f3:"© 2026 Team Orbit. Tüm hakları saklıdır. Bu sitenin tasarımı, içeriği ve kodu Team Orbit'e aittir; izin alınmadan kopyalanamaz, çoğaltılamaz, değiştirilemez veya üçüncü kişiler tarafından kullanılamaz.",
   eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",eRate:"Kısa sürede çok not gönderdin. Birkaç dakika sonra tekrar dene.",eDup:"Bu notu az önce gönderdin, zaten bize ulaştı. Teşekkürler!",eBusy:"Şu an çok yoğunuz, biraz sonra tekrar dene.",eLinks:"Lütfen notuna en fazla bir link ekle.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
   cats:CATS,facs:FACS},
  en:{tagRest:" · Student Representative candidates",lead:"We hear you, we listen. Tell us what bothers you on campus. We will carry your voice to the rector's office and solve your problems together.",voices:"voices collected",
@@ -345,7 +347,7 @@ const T = {
   demo:"These are sample notes. Real notes will show here once the site is connected.",more:"Show more",all:"All",me:"Me too",empty:"No notes on this topic yet. Be the first!",emptyAllT:"The wall is waiting for you",emptyAll:"The team reads every note; approved ones will show here.",emptyBtn:"Leave the first note",loadErr:"Notes could not load right now. Please try again soon.",
   hTitle:"Where does your note go?",s1h:"You write",s1p:"Your note goes straight to the team's sheet. Nobody sees your name.",s2h:"We read",s2p:"We read every note, sort it by topic and group similar problems.",
   s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
-  f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",
+  f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",f3:"© 2026 Team Orbit. All rights reserved. The design, content and code of this site belong to Team Orbit and may not be copied, reproduced, modified or used by third parties without permission.",
   eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",eRate:"You sent several notes in a short time. Please try again in a few minutes.",eDup:"You just sent this note and it already reached us. Thank you!",eBusy:"We are very busy right now, please try again soon.",eLinks:"Please add at most one link to your note.",anon:"Anonymous",facPick:"Choose (optional)",
   cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Arts & Sciences","Economics & Admin. Sciences","Architecture & Design","Engineering","Language School / Common Core"]}
 };
