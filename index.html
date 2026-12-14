@@ -17,7 +17,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffdf5,#15130f);--ink:light-dark(#151412,#f6f1e4);--mute:light-dark(#5b574e,#b9b2a2);
 --yel:#ffd60a;--yelInk:#151412;--cor:#ff4d2e;--card:light-dark(#ffffff,#211e18);--line:light-dark(#e6e0cf,#3a352b);
---n1:light-dark(#fff3a8,#4a4120);--n2:light-dark(#ffd9cf,#4a2a22);--n3:light-dark(#d4ecff,#1f3445);--n4:light-dark(#d9f5d6,#203a2a)}
+--n1:light-dark(#fff3a8,#4a4120);--n2:light-dark(#ffd9cf,#4a2a22);--n3:light-dark(#d4ecff,#1f3445);--n4:light-dark(#d9f5d6,#203a2a);--n5:var(--n1);--n6:var(--n2);--n7:var(--n3);--n8:var(--n4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
@@ -30,10 +30,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 --heroBg:linear-gradient(135deg,#3b2a8c 0%,#4b3fb8 35%,#1f7f8f 75%,#127a73 100%);
 --bg:light-dark(#f3f2fb,#10101c);--ink:light-dark(#1b1838,#eeedfb);--mute:light-dark(#5d5a7a,#a9a6c7);
 --card:light-dark(#ffffff,#1b1a30);--line:light-dark(#dcd9f2,#2f2d4d);
---n1:light-dark(linear-gradient(135deg,#ebe8ff,#dcf7f2),linear-gradient(135deg,#2a2552,#173d40));
---n2:light-dark(linear-gradient(135deg,#f1e6ff,#e2eeff),linear-gradient(135deg,#352454,#1d2c55));
---n3:light-dark(linear-gradient(135deg,#ddf6f1,#e6e6ff),linear-gradient(135deg,#163f3d,#2a2a58));
---n4:light-dark(linear-gradient(135deg,#e8f0ff,#efe4ff),linear-gradient(135deg,#1e2f55,#36245a))}
+--n1:light-dark(linear-gradient(135deg,#ebe8ff,#dcf7f2),linear-gradient(135deg,#2a2552,#173d40));--n2:light-dark(linear-gradient(135deg,#f1e6ff,#e2eeff),linear-gradient(135deg,#352454,#1d2c55));--n3:light-dark(linear-gradient(135deg,#ddf6f1,#e6e6ff),linear-gradient(135deg,#163f3d,#2a2a58));--n4:light-dark(linear-gradient(135deg,#e8f0ff,#efe4ff),linear-gradient(135deg,#1e2f55,#36245a));--n5:light-dark(linear-gradient(135deg,#ffe6f5,#e8e4ff),linear-gradient(135deg,#4a1f45,#2a2456));--n6:light-dark(linear-gradient(135deg,#dff4ff,#dcfff2),linear-gradient(135deg,#123a52,#134338));--n7:light-dark(linear-gradient(135deg,#efe9ff,#ffe9f3),linear-gradient(135deg,#2e2160,#4a1f3d));--n8:light-dark(linear-gradient(135deg,#e1fff6,#e0ecff),linear-gradient(135deg,#0f4a40,#1b2a5c))}
 :root[data-skin=aurora] .mega .mbody{fill:url(#megaGrad)!important}
 :root[data-skin=aurora] .send,:root[data-skin=aurora] .fab,:root[data-skin=aurora] .empty a,:root[data-skin=aurora] .igBtn{background:linear-gradient(120deg,#a99bff,#2ee6c8);color:#0c1630}
 :root[data-skin=aurora] .send:hover{filter:brightness(1.05)}
@@ -51,10 +48,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :root[data-skin=pink] .count{background:linear-gradient(120deg,#3a0f2c,#2a1650)}
 :root[data-skin=pink] .marquee .mq span{background:linear-gradient(90deg,#ff9fd2,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-skin=pink]{--heroBg:linear-gradient(135deg,#ff9fd2 0%,#f4a8e3 45%,#c8a8ff 100%);
---n1:light-dark(linear-gradient(135deg,#ffe0ef,#efe2ff),linear-gradient(135deg,#4a2236,#33244a));
---n2:light-dark(linear-gradient(135deg,#f3e4ff,#ffdbe9),linear-gradient(135deg,#3a2450,#4a2234));
---n3:light-dark(linear-gradient(135deg,#ffe6f3,#e6dcff),linear-gradient(135deg,#4a2240,#2c2450));
---n4:light-dark(linear-gradient(135deg,#ece0ff,#ffe3ee),linear-gradient(135deg,#30244a,#4a2236));
+--n1:light-dark(linear-gradient(135deg,#ffe0ef,#efe2ff),linear-gradient(135deg,#4a2236,#33244a));--n2:light-dark(linear-gradient(135deg,#f3e4ff,#ffdbe9),linear-gradient(135deg,#3a2450,#4a2234));--n3:light-dark(linear-gradient(135deg,#ffe6f3,#e6dcff),linear-gradient(135deg,#4a2240,#2c2450));--n4:light-dark(linear-gradient(135deg,#ece0ff,#ffe3ee),linear-gradient(135deg,#30244a,#4a2236));--n5:light-dark(linear-gradient(135deg,#ffe3e3,#ffe0f5),linear-gradient(135deg,#4f1f2c,#4a1f45));--n6:light-dark(linear-gradient(135deg,#e4e6ff,#ffe2f1),linear-gradient(135deg,#22265a,#4a1f3f));--n7:light-dark(linear-gradient(135deg,#fff0e3,#ffe1ef),linear-gradient(135deg,#4f2c24,#4a1f3a));--n8:light-dark(linear-gradient(135deg,#f7e1ff,#dfe9ff),linear-gradient(135deg,#45204f,#1f2d55));
 --yel:#ff9fd2;--yelInk:#2b0c1e;--cor:#e0115f;
 --bg:light-dark(#fff6fa,#1a0d14);--ink:light-dark(#2b0c1e,#fbeef5);--mute:light-dark(#6e4a5c,#c9a9b9);
 --card:light-dark(#ffffff,#2a1520);--line:light-dark(#f2d3e2,#4a2a3a);
@@ -434,7 +428,7 @@ const SAMPLE = [
  {id:"s7",cat:"Ücretler",text:"Kafelerdeki fiyatlar her dönem artıyor, öğrenci menüsü olsa güzel olur.",fac:"Mühendislik",nick:"",likes:30,date:"2026-12-06"},
  {id:"s8",cat:"Diğer",text:"International students need more information in English on notice boards.",fac:"Mühendislik",nick:"Ali",likes:9,date:"2026-12-06"}
 ];
-const NOTES = ["var(--n1)","var(--n2)","var(--n3)","var(--n4)"];
+const NOTES = ["var(--n1)","var(--n2)","var(--n3)","var(--n4)","var(--n5)","var(--n6)","var(--n7)","var(--n8)"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const store = {get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -483,7 +477,7 @@ const CHUNK=30;
 function noteHTML(n,i,t){
  const on=liked.has(n.id);
  const who=[n.nick||t.anon,n.fac?facLabel(n.fac):""].filter(Boolean).join(" · ");
- return `<article class="note" style="background:${NOTES[i%4]};--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">
+ return `<article class="note" style="background:${NOTES[(i*5)%8]};--r:${[-1.6,1.2,-.6,1.8,-1.1,.7][i%6]}deg">
    <div class="badges"><span class="cat">${esc(catLabel(n.cat)||t.all)}</span>${t.st[n.status]?`<span class="st">${esc(t.st[n.status])}</span>`:""}</div>
    <p>${esc(n.text)}</p>
    <div class="meta"><span>${esc(who)}</span>
