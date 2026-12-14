@@ -42,10 +42,23 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :root[data-skin=aurora] .title .dotp{background:linear-gradient(135deg,#a99bff,#2ee6c8);-webkit-background-clip:text;background-clip:text;color:transparent}
 :root[data-skin=aurora] .count{background:linear-gradient(120deg,#f4f2ff,#d4fff6)}
 :root[data-skin=aurora] .note .cat{background:linear-gradient(120deg,#6d5dfc,#17a99a);color:#fff}
-:root[data-skin=pink]{--yel:#ff9fd2;--yelInk:#2b0c1e;--cor:#e0115f;
+:root[data-skin=pink] .mega .mbody{fill:url(#megaGradPink)!important}
+:root[data-skin=pink] .send,:root[data-skin=pink] .fab,:root[data-skin=pink] .empty a,:root[data-skin=pink] .igBtn{background:linear-gradient(120deg,#e8338f,#8a5cf6);color:#fff}
+:root[data-skin=pink] .send:hover{filter:brightness(1.06)}
+:root[data-skin=pink] .chip[aria-pressed=true]{background:linear-gradient(120deg,#e8338f,#8a5cf6);color:#fff;border-color:transparent}
+:root[data-skin=pink] .title .dotp{background:linear-gradient(135deg,#ff4fa3,#9b6bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-skin=pink] .note .cat{background:linear-gradient(120deg,#e8338f,#8a5cf6);color:#fff}
+:root[data-skin=pink] .count{background:linear-gradient(120deg,#3a0f2c,#2a1650)}
+:root[data-skin=pink] .marquee .mq span{background:linear-gradient(90deg,#ff9fd2,#c9a7ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-skin=pink]{--heroBg:linear-gradient(135deg,#ff9fd2 0%,#f4a8e3 45%,#c8a8ff 100%);
+--n1:light-dark(linear-gradient(135deg,#ffe0ef,#efe2ff),linear-gradient(135deg,#4a2236,#33244a));
+--n2:light-dark(linear-gradient(135deg,#f3e4ff,#ffdbe9),linear-gradient(135deg,#3a2450,#4a2234));
+--n3:light-dark(linear-gradient(135deg,#ffe6f3,#e6dcff),linear-gradient(135deg,#4a2240,#2c2450));
+--n4:light-dark(linear-gradient(135deg,#ece0ff,#ffe3ee),linear-gradient(135deg,#30244a,#4a2236));
+--yel:#ff9fd2;--yelInk:#2b0c1e;--cor:#e0115f;
 --bg:light-dark(#fff6fa,#1a0d14);--ink:light-dark(#2b0c1e,#fbeef5);--mute:light-dark(#6e4a5c,#c9a9b9);
 --card:light-dark(#ffffff,#2a1520);--line:light-dark(#f2d3e2,#4a2a3a);
---n1:light-dark(#ffe0ef,#4a2236);--n2:light-dark(#ffd3dc,#4a2228);--n3:light-dark(#efdcff,#35244a);--n4:light-dark(#ffe9d6,#4a3222)}
+}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .note.rv{transform:translateY(34px) rotate(calc(var(--r) * 3))}
@@ -67,7 +80,7 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .tools2{display:flex;align-items:center;gap:10px}
 .skins{display:flex;gap:6px;padding:4px;border:2px solid var(--yelInk);border-radius:99px}
 .sk{width:30px;height:30px;border-radius:50%;border:2px solid var(--yelInk);cursor:pointer;padding:0;transition:transform .15s}
-.sk[data-skin=yellow]{background:#ffd60a}.sk[data-skin=pink]{background:#ff9fd2}.sk[data-skin=aurora]{background:linear-gradient(135deg,#6d5dfc,#2ee6c8)}
+.sk[data-skin=yellow]{background:#ffd60a}.sk[data-skin=pink]{background:linear-gradient(135deg,#ff9fd2,#c8a8ff)}.sk[data-skin=aurora]{background:linear-gradient(135deg,#6d5dfc,#2ee6c8)}
 .sk[aria-pressed=true]{box-shadow:0 0 0 3px var(--yel),0 0 0 5px var(--yelInk)}
 .sk:hover{transform:scale(1.08)}
 .lang{display:flex;border:2px solid var(--yelInk);border-radius:99px;overflow:hidden}
@@ -201,7 +214,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
      <path class="ring" d="M323.4 98.9 A55 55 0 0 1 323.4 183.1"/><path class="ring" d="M349.1 68.2 A95 95 0 0 1 349.1 213.8"/><path class="ring" d="M374.8 37.6 A135 135 0 0 1 374.8 244.4"/>
      <g class="sh"><g transform="rotate(-12 200 160)">
       <rect x="40" y="128" width="56" height="70" rx="12" style="fill:var(--yelInk)"/>
-      <defs><linearGradient id="megaGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#2ee6c8"/></linearGradient></defs><path class="mbody" d="M92 120 L270 52 Q290 46 290 66 L290 254 Q290 274 270 268 L92 206 Z" style="fill:var(--cor);stroke:var(--yelInk)" stroke-width="6" stroke-linejoin="round"/>
+      <defs><linearGradient id="megaGrad" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#2ee6c8"/></linearGradient><linearGradient id="megaGradPink" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff4fa3"/><stop offset="1" stop-color="#9b6bff"/></linearGradient></defs><path class="mbody" d="M92 120 L270 52 Q290 46 290 66 L290 254 Q290 274 270 268 L92 206 Z" style="fill:var(--cor);stroke:var(--yelInk)" stroke-width="6" stroke-linejoin="round"/>
       <path d="M110 130 L260 76" stroke="#fff" stroke-opacity=".45" stroke-width="10" stroke-linecap="round"/>
       <ellipse cx="290" cy="160" rx="22" ry="106" style="fill:var(--yelInk)"/>
       <ellipse cx="290" cy="160" rx="10" ry="88" fill="#3a352b"/>
