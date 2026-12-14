@@ -26,6 +26,14 @@ h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-heig
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--cor);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root[data-skin=aurora]{--yel:#6d5dfc;--yelInk:#f4f2ff;--cor:#2ee6c8;--onCor:#0c1630;
+--heroBg:linear-gradient(135deg,#3b2a8c 0%,#4b3fb8 35%,#1f7f8f 75%,#127a73 100%);
+--bg:light-dark(#f3f2fb,#10101c);--ink:light-dark(#1b1838,#eeedfb);--mute:light-dark(#5d5a7a,#a9a6c7);
+--card:light-dark(#ffffff,#1b1a30);--line:light-dark(#dcd9f2,#2f2d4d);
+--n1:light-dark(linear-gradient(135deg,#ebe8ff,#dcf7f2),linear-gradient(135deg,#2a2552,#173d40));
+--n2:light-dark(linear-gradient(135deg,#f1e6ff,#e2eeff),linear-gradient(135deg,#352454,#1d2c55));
+--n3:light-dark(linear-gradient(135deg,#ddf6f1,#e6e6ff),linear-gradient(135deg,#163f3d,#2a2a58));
+--n4:light-dark(linear-gradient(135deg,#e8f0ff,#efe4ff),linear-gradient(135deg,#1e2f55,#36245a))}
 :root[data-skin=pink]{--yel:#ff9fd2;--yelInk:#2b0c1e;--cor:#e0115f;
 --bg:light-dark(#fff6fa,#1a0d14);--ink:light-dark(#2b0c1e,#fbeef5);--mute:light-dark(#6e4a5c,#c9a9b9);
 --card:light-dark(#ffffff,#2a1520);--line:light-dark(#f2d3e2,#4a2a3a);
@@ -40,18 +48,18 @@ button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 .idle,.idle *{animation-play-state:paused!important}
 
 </style>
-<script>try{if(localStorage.getItem("sd-skin")==="pink")document.documentElement.dataset.skin="pink"}catch(e){}</script>
+<script>try{const k=localStorage.getItem("sd-skin");if(k==="pink"||k==="aurora")document.documentElement.dataset.skin=k}catch(e){}</script>
 </head>
 <body>
 
 <style>
-.hero{background:var(--yel);color:var(--yelInk);position:relative;overflow:hidden}
+.hero{background:var(--heroBg,var(--yel));color:var(--yelInk);position:relative;overflow:hidden}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:clamp(20px,3vw,40px)}
 .tag{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}.orb{width:30px;height:30px}
 .tools2{display:flex;align-items:center;gap:10px}
 .skins{display:flex;gap:6px;padding:4px;border:2px solid var(--yelInk);border-radius:99px}
 .sk{width:30px;height:30px;border-radius:50%;border:2px solid var(--yelInk);cursor:pointer;padding:0;transition:transform .15s}
-.sk[data-skin=yellow]{background:#ffd60a}.sk[data-skin=pink]{background:#ff9fd2}
+.sk[data-skin=yellow]{background:#ffd60a}.sk[data-skin=pink]{background:#ff9fd2}.sk[data-skin=aurora]{background:linear-gradient(135deg,#6d5dfc,#2ee6c8)}
 .sk[aria-pressed=true]{box-shadow:0 0 0 3px var(--yel),0 0 0 5px var(--yelInk)}
 .sk:hover{transform:scale(1.08)}
 .lang{display:flex;border:2px solid var(--yelInk);border-radius:99px;overflow:hidden}
@@ -109,7 +117,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .hp{position:absolute;left:-9999px}
-.send{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--cor);color:#fff;font:400 20px "Archivo Black",sans-serif;cursor:pointer;transition:transform .15s}
+.send{margin-top:18px;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--cor);color:var(--onCor,#fff);font:400 20px "Archivo Black",sans-serif;cursor:pointer;transition:transform .15s}
 .send{position:relative;overflow:hidden}
 .send::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.2s 2s ease-in-out infinite}
 @keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
@@ -145,7 +153,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
  .chip{padding:7px 12px;font-size:15px}
 }
 @media(max-width:400px){.tagRest{display:none}}
-.fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:20;background:var(--cor);color:#fff;border:3px solid var(--yelInk);border-radius:99px;padding:12px 22px;min-height:50px;font:400 17px "Archivo Black",sans-serif;box-shadow:4px 4px 0 var(--yelInk);text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .2s}
+.fab{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translate(-50%,0);z-index:20;background:var(--cor);color:var(--onCor,#fff);border:3px solid var(--ink);border-radius:99px;padding:12px 22px;min-height:50px;font:400 17px "Archivo Black",sans-serif;box-shadow:4px 4px 0 var(--ink);text-decoration:none;white-space:nowrap;transition:opacity .2s,transform .2s}
 .fab[aria-hidden=true]{opacity:0;pointer-events:none;transform:translate(-50%,20px)}
 @media(min-width:861px){.fab{display:none}}
 @media(max-width:480px){.row2{grid-template-columns:minmax(0,1fr)}}
@@ -168,6 +176,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
    <div class="skins" role="group" aria-label="Renk / Colour">
     <button type="button" class="sk" data-skin="yellow" aria-pressed="true" aria-label="Sarı tema" title="Sarı"></button>
     <button type="button" class="sk" data-skin="pink" aria-pressed="false" aria-label="Pembe tema" title="Pembe"></button>
+    <button type="button" class="sk" data-skin="aurora" aria-pressed="false" aria-label="Aurora teması" title="Aurora"></button>
    </div>
    <div class="lang" role="group" aria-label="Dil / Language">
     <button type="button" data-lang="tr" aria-pressed="true">TR</button>
@@ -252,7 +261,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .wall.isEmpty{columns:auto}
 .empty{padding:44px 20px;text-align:center;border:3px dashed var(--line);border-radius:18px;color:var(--mute);font-size:18px}
 .empty b{display:block;font:400 26px/1.1 "Archivo Black",sans-serif;color:var(--ink);margin-bottom:8px}
-.empty a{display:inline-block;margin-top:16px;background:var(--cor);color:#fff;text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
+.empty a{display:inline-block;margin-top:16px;background:var(--cor);color:var(--onCor,#fff);text-decoration:none;font-weight:700;padding:12px 20px;border-radius:12px}
 .more{display:block;margin:10px auto 0;border:2px solid var(--ink);background:none;border-radius:12px;padding:12px 22px;min-height:48px;font-weight:700;cursor:pointer}
 </style>
 <a class="fab" id="fab" href="#fh" aria-hidden="true" tabindex="-1" data-t="fab">Notunu bırak</a>
@@ -307,7 +316,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
  </div>
 </section>
 <style>
-.ig{background:var(--yel);color:var(--yelInk)}
+.ig{background:var(--heroBg,var(--yel));color:var(--yelInk)}
 .igGrid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center}
 .ig h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
 .ig p{margin:0 0 18px;max-width:46ch;font-size:17px;font-weight:500}
@@ -515,9 +524,9 @@ try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&"IntersectionObs
 function reveal(els,step){if(!revealIO)return;let i=0;for(const el of els){if(el.classList.contains("in"))continue;el.classList.add("rv");el.style.setProperty("--d",((i++%4)*(step||.08)).toFixed(2)+"s");revealIO.observe(el)}}
 reveal(document.querySelectorAll(".wallHead,.filters,.how h2,.step,.ig h2,.ig p,.igBtn,.igQr,.foot p"),.1);
 try{const ioIdle=new IntersectionObserver(es=>{for(const e of es)e.target.classList.toggle("idle",!e.isIntersecting)});document.querySelectorAll(".hero,.mqWrap,.ig").forEach(el=>ioIdle.observe(el))}catch(e){}
-function setSkin(k){if(k==="pink")document.documentElement.dataset.skin="pink";else delete document.documentElement.dataset.skin;try{localStorage.setItem("sd-skin",k)}catch(e){}document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.skin===k))}
+function setSkin(k){if(k==="pink"||k==="aurora")document.documentElement.dataset.skin=k;else delete document.documentElement.dataset.skin;try{localStorage.setItem("sd-skin",k)}catch(e){}document.querySelectorAll(".sk").forEach(b=>b.setAttribute("aria-pressed",b.dataset.skin===k))}
 document.querySelectorAll(".sk").forEach(b=>b.addEventListener("click",()=>setSkin(b.dataset.skin)));
-setSkin(document.documentElement.dataset.skin==="pink"?"pink":"yellow");
+setSkin(document.documentElement.dataset.skin||"yellow");
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
 }
