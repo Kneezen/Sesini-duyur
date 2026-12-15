@@ -368,6 +368,45 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 @keyframes bob{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(-1deg) translateY(-10px)}}
 @media(max-width:600px){.igGrid{grid-template-columns:minmax(0,1fr)}.igQr{justify-self:start}.igQr img{width:160px}}
 </style>
+<style>
+.about{background:var(--bg)}
+.aboutGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.about h2{font-size:clamp(34px,5vw,52px);margin-bottom:14px}
+.about .intro{font-size:18px;margin:0 0 14px;max-width:54ch}
+.about .intro2{color:var(--mute);margin:0;max-width:54ch}
+.pillars{display:grid;gap:14px}
+.pill2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
+.pill2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cor)}
+.pill2 h3{font-size:20px;margin-bottom:6px}.pill2 p{margin:0;color:var(--mute)}
+.teamHead{margin:clamp(32px,5vw,56px) 0 16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
+.teamHead h3{font-size:clamp(24px,3vw,32px)}.teamHead p{margin:0;color:var(--mute)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mem{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center}
+.av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:400 26px "Archivo Black",sans-serif;background:var(--yel);color:var(--yelInk);border:3px solid var(--yelInk)}
+.mem b{display:block;font-size:17px}.mem span{display:block;font-size:13px;color:var(--mute);margin-top:2px;min-height:1.2em}
+:root[data-skin=aurora] .av,:root[data-skin=aurora] .pill2::before{background:linear-gradient(135deg,#a99bff,#2ee6c8);color:#0c1630;border-color:transparent}
+:root[data-skin=pink] .av,:root[data-skin=pink] .pill2::before{background:linear-gradient(135deg,#ff6fb5,#a98bff);color:#fff;border-color:transparent}
+@media(max-width:900px){.aboutGrid{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:480px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band about" id="biz">
+ <div class="wrap">
+  <div class="aboutGrid">
+   <div>
+    <h2 data-t="abT">Biz kimiz?</h2>
+    <p class="intro" data-t="abP1">Team Orbit, TEDÜ'nün beş fakültesinden on öğrencinin bir araya geldiği bir ekip. Hepimiz bu okulda okuyoruz; turnike sırasında da, yemekhanede de, boş masa ararken de sizinle aynı yerdeyiz.</p>
+    <p class="intro2" data-t="abP2">Öğrenci temsilciliğini bir unvan olarak değil, bir köprü olarak görüyoruz. Amacımız öğrencilerin sesini dinlemek, bu sesi yönetime düzenli ve açık bir şekilde taşımak ve çözümü sizinle birlikte aramak.</p>
+   </div>
+   <div class="pillars">
+    <div class="pill2"><h3 data-t="pv1h">Önce dinleriz</h3><p data-t="pv1p">Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. "Sesini Duyur" bu yüzden var.</p></div>
+    <div class="pill2"><h3 data-t="pv2h">Açık konuşuruz</h3><p data-t="pv2p">Tutamayacağımız sözler vermeyiz. Neyi götürdüğümüzü, ne cevap aldığımızı size olduğu gibi anlatırız.</p></div>
+    <div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div>
+   </div>
+  </div>
+  <div class="teamHead"><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div>
+  <div class="team" id="team"></div>
+ </div>
+</section>
 <section class="band ig" id="instagram">
  <div class="wrap igGrid">
   <div>
@@ -402,7 +441,7 @@ const T = {
   wTitle:"Ses duvarı",wText:"Başkalarının bıraktığı notlar. Sen de yaşıyorsan \"Ben de\" de; en çok ses alanlar önce taşınır.",wSort:"Sırala",sNew:"En yeni",sTop:"En çok \"Ben de\"",
   demo:"Bunlar örnek notlar. Site tabloya bağlanınca gerçek notlar burada görünecek.",more:"Daha fazla göster",all:"Hepsi",me:"Ben de",empty:"Bu konuda henüz not yok. İlk yazan sen ol!",emptyAllT:"Duvar seni bekliyor",emptyAll:"Gelen notları ekip okuyor, onaylananlar burada görünecek.",emptyBtn:"İlk notu sen bırak",loadErr:"Notlar şu an yüklenemedi. Biraz sonra tekrar dene.",
   hTitle:"Notun nereye gidiyor?",s1h:"Sen yazarsın",s1p:"Notun doğrudan Team Orbit'in tablosuna düşer. Kimse adını görmez.",s2h:"Biz okuruz",s2p:"Her notu okuyup konulara ayırırız. Benzer sorunları bir araya toplarız.",
-  s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},igTitle:"Bizi takip et",igText:"Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.",
+  s3h:"Birlikte çözeriz",s3p:"Seçilirsek en çok ses alan sorunları yönetime ve rektörlüğe taşır, çözümü seninle birlikte buluruz.",st:{"Çözüldü":"Çözüldü"},abT:"Biz kimiz?",abP1:"Team Orbit, TEDÜ'nün beş fakültesinden on öğrencinin bir araya geldiği bir ekip. Hepimiz bu okulda okuyoruz; turnike sırasında da, yemekhanede de, boş masa ararken de sizinle aynı yerdeyiz.",abP2:"Öğrenci temsilciliğini bir unvan olarak değil, bir köprü olarak görüyoruz. Amacımız öğrencilerin sesini dinlemek, bu sesi yönetime düzenli ve açık bir şekilde taşımak ve çözümü sizinle birlikte aramak.",pv1h:"Önce dinleriz",pv1p:"Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. \"Sesini Duyur\" bu yüzden var.",pv2h:"Açık konuşuruz",pv2p:"Tutamayacağımız sözler vermeyiz. Neyi götürdüğümüzü, ne cevap aldığımızı size olduğu gibi anlatırız.",pv3h:"Birlikte çözeriz",pv3p:"Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.",tmT:"Ekibimiz",tmP:"5 fakülte, 10 kişi, tek ses.",igTitle:"Bizi takip et",igText:"Kampanyadan haberler, etkinlikler ve topladığımız sesler Instagram'da.",
   f1:"Sesini Duyur, TEDÜ Öğrenci Temsilciliği seçimlerine aday Team Orbit ekibinin kampanya sayfasıdır. TED Üniversitesi'nin resmi sitesi değildir.",f2:"Lütfen kişisel bilgi, telefon numarası ya da başka birinin adını yazma.",f3:"© 2026 Team Orbit. Tüm hakları saklıdır. Bu sitenin tasarımı, içeriği ve kodu Team Orbit'e aittir; izin alınmadan kopyalanamaz, çoğaltılamaz, değiştirilemez veya üçüncü kişiler tarafından kullanılamaz.",
   eShort:"Biraz daha yaz, en az 5 karakter.",eCat:"Bir konu seç.",eSend:"Gönderilemedi. İnternetini kontrol edip tekrar dene.",eRate:"Kısa sürede çok not gönderdin. Birkaç dakika sonra tekrar dene.",eDup:"Bu notu az önce gönderdin, zaten bize ulaştı. Teşekkürler!",eBusy:"Şu an çok yoğunuz, biraz sonra tekrar dene.",eLinks:"Lütfen notuna en fazla bir link ekle.",anon:"Anonim",facPick:"Seç (isteğe bağlı)",
   cats:CATS,facs:FACS},
@@ -413,7 +452,7 @@ const T = {
   wTitle:"The voice wall",wText:"Notes from other students. If it happens to you too, press \"Me too\". The ones with the most voices go up first.",wSort:"Sort",sNew:"Newest",sTop:"Most \"Me too\"",
   demo:"These are sample notes. Real notes will show here once the site is connected.",more:"Show more",all:"All",me:"Me too",empty:"No notes on this topic yet. Be the first!",emptyAllT:"The wall is waiting for you",emptyAll:"The team reads every note; approved ones will show here.",emptyBtn:"Leave the first note",loadErr:"Notes could not load right now. Please try again soon.",
   hTitle:"Where does your note go?",s1h:"You write",s1p:"Your note goes straight to the team's sheet. Nobody sees your name.",s2h:"We read",s2p:"We read every note, sort it by topic and group similar problems.",
-  s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
+  s3h:"We solve it together",s3p:"If elected, we will take the problems with the most voices to the administration and the rector, and find solutions together with you.",st:{"Çözüldü":"Solved"},abT:"Who are we?",abP1:"Team Orbit is ten students from TEDU's five faculties. We all study here; we stand in the same turnstile queue, eat in the same cafeteria and look for the same empty desks as you.",abP2:"We see student representation not as a title but as a bridge. Our aim is to listen to students, carry their voice to the administration in a clear and regular way, and look for solutions together with you.",pv1h:"We listen first",pv1p:"We do not decide what matters, you tell us. That is why \"Sesini Duyur\" exists.",pv2h:"We are open",pv2p:"We do not make promises we cannot keep. We tell you what we took up and what answer we got, as it is.",pv3h:"We solve it together",pv3p:"Every student's voice counts the same, from every faculty and year. We look for solutions by working with the administration, not by fighting it.",tmT:"Our team",tmP:"5 faculties, 10 people, one voice.",igTitle:"Follow us",igText:"Campaign news, events and the voices we collect, on Instagram.",
   f1:"Sesini Duyur is the campaign page of Team Orbit, a student team running in the TEDU Student Representative elections. It is not an official TED University website.",f2:"Please do not write personal details, phone numbers or other people's names.",f3:"© 2026 Team Orbit. All rights reserved. The design, content and code of this site belong to Team Orbit and may not be copied, reproduced, modified or used by third parties without permission.",
   eShort:"Write a little more, at least 5 characters.",eCat:"Pick a topic.",eSend:"Could not send. Check your connection and try again.",eRate:"You sent several notes in a short time. Please try again in a few minutes.",eDup:"You just sent this note and it already reached us. Thank you!",eBusy:"We are very busy right now, please try again soon.",eLinks:"Please add at most one link to your note.",anon:"Anonymous",facPick:"Choose (optional)",
   cats:["Campus","Food","Courses","Library","Transport","Fees","Social life","Other"],facs:["Education","Arts & Sciences","Economics & Admin. Sciences","Architecture & Design","Engineering","Language School / Common Core"]}
@@ -573,6 +612,10 @@ function closeIgPop(){const d=$("#igPop");try{d.close()}catch(e){d.removeAttribu
 $("#igX").addEventListener("click",closeIgPop);$("#igLater").addEventListener("click",closeIgPop);
 $("#igPopBtn").addEventListener("click",()=>{store.set("sd-ig-followed",true);setTimeout(closeIgPop,300)});
 $("#igPop").addEventListener("click",e=>{if(e.target.id==="igPop"){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeIgPop()}});
+// Ekip: "f" alanına fakülte/bölüm yazılabilir
+const TEAM=[{n:"Ozan",f:"Eğitim · İngilizce Öğretmenliği"},{n:"Ülkü",f:""},{n:"Sima",f:""},{n:"Yağmur",f:""},{n:"Ata",f:""},{n:"Duru",f:""},{n:"İrem",f:""},{n:"Liva",f:""},{n:"Nazlı",f:""},{n:"Yavuz",f:""}];
+$("#team").innerHTML=TEAM.map(m=>`<div class="mem"><div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div><b>${esc(m.n)}</b><span>${esc(m.f)}</span></div>`).join("");
+try{reveal(document.querySelectorAll("#biz .pill2,#biz .mem"),.06)}catch(e){}
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
 }
