@@ -637,7 +637,7 @@ const TEAM=[
  {n:"Yağmur Yapıcıoğlu",fak:"Mimarlık ve Tasarım",bol:"Endüstriyel Tasarım",foto:"foto/yagmur.jpg"},
  {n:"Ülkü Bozkurt",fak:"Fen-Edebiyat",bol:"İngiliz Dili ve Edebiyatı",foto:"foto/ulku.jpg"},
  {n:"İrem Örnek",fak:"Mühendislik",bol:"Yazılım Mühendisliği",foto:"foto/irem.jpg"},
- {n:"Yavuz",fak:"",bol:"",foto:"foto/yavuz.jpg"}];
+ {n:"Yavuz Burak Ayaz",fak:"Eğitim",bol:"İngilizce Öğretmenliği",foto:"foto/yavuz.jpg"}];
 (function(){
  const box=$("#team");
  const card=m=>`<div class="mem"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)} Fakültesi</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
