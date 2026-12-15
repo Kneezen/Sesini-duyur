@@ -389,6 +389,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .ph{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--yel)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .mem:hover .ph img{transform:scale(1.06)}
+.ph.tam .bg{filter:blur(18px) brightness(.85);transform:scale(1.2)}.ph.tam img.fg{object-fit:contain}.mem:hover .ph.tam img.fg{transform:none}
 .ph .av{font:400 64px "Archivo Black",sans-serif;color:var(--yelInk);animation:bob 4s ease-in-out infinite}
 .mem:nth-child(3n+1) .av{animation-delay:-1.3s}.mem:nth-child(3n+2) .av{animation-delay:-2.6s}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -626,21 +627,21 @@ $("#igX").addEventListener("click",closeIgPop);$("#igLater").addEventListener("c
 $("#igPopBtn").addEventListener("click",()=>{store.set("sd-ig-followed",true);setTimeout(closeIgPop,300)});
 $("#igPop").addEventListener("click",e=>{if(e.target.id==="igPop"){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeIgPop()}});
 // Ekip: "f" alanına fakülte/bölüm yazılabilir
-// Ekip: foto = "foto/ozan.jpg" gibi dosya yolu (boşsa baş harf görünür)
+// Ekip: foto = "foto/ozan.jpg" gibi dosya yolu (boşsa baş harf görünür); tam:true = fotoğraf kesilmeden tamamı görünür
 const TEAM=[
  {n:"Ozan Özen",fak:"Eğitim",bol:"İngilizce Öğretmenliği",foto:"foto/ozan.jpg"},
  {n:"Ravza Simanur Başer",fak:"Fen-Edebiyat",bol:"İngiliz Dili ve Edebiyatı",foto:"foto/simanur.jpg"},
  {n:"Nazlı Okur",fak:"İktisadi ve İdari Bilimler",bol:"Ekonomi",foto:""},
  {n:"Liva Bilge Ceylan",fak:"İktisadi ve İdari Bilimler",bol:"Ekonomi",foto:"foto/liva.jpg"},
  {n:"Yiğit Ata Öztürk",fak:"Mühendislik",bol:"Endüstri Mühendisliği",foto:"foto/ata.jpg"},
- {n:"Duru Günaslan",fak:"Mimarlık ve Tasarım",bol:"Endüstriyel Tasarım",foto:"foto/duru.jpg"},
+ {n:"Duru Günaslan",fak:"Mimarlık ve Tasarım",bol:"Endüstriyel Tasarım",foto:"foto/duru.jpg",tam:true},
  {n:"Yağmur Yapıcıoğlu",fak:"Mimarlık ve Tasarım",bol:"Endüstriyel Tasarım",foto:"foto/yagmur.jpg"},
  {n:"Ülkü Bozkurt",fak:"Fen-Edebiyat",bol:"İngiliz Dili ve Edebiyatı",foto:"foto/ulku.jpg"},
  {n:"İrem Örnek",fak:"Mühendislik",bol:"Yazılım Mühendisliği",foto:"foto/irem.jpg"},
  {n:"Yavuz Burak Ayaz",fak:"Eğitim",bol:"İngilizce Öğretmenliği",foto:"foto/yavuz.jpg"}];
 (function(){
  const box=$("#team");
- const card=m=>`<div class="mem"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)} Fakültesi</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
+ const card=m=>`<div class="mem"><div class="ph${m.tam?" tam":""}">${m.foto?(m.tam?`<img class="bg" src="${esc(m.foto)}" alt="" aria-hidden="true" loading="lazy" draggable="false"><img class="fg" src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`):`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)} Fakültesi</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
  const one=TEAM.map(card).join("");
  box.innerHTML=one+one.replace(/class="mem"/g,'class="mem" aria-hidden="true"');
  let still=false;try{still=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
