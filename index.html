@@ -565,7 +565,7 @@ function confetti(){
   c.style.background=cols[i%cols.length];c.style.setProperty("--x",Math.cos(a)*d+"px");c.style.setProperty("--y",(Math.sin(a)*d-40)+"px");c.style.setProperty("--r",(Math.random()*720-360)+"deg");c.style.animationDelay=(Math.random()*.15)+"s";box.appendChild(c)}
  setTimeout(()=>{box.innerHTML=""},1500);
 }
-const CHUNK=30;
+const CHUNK=100000; // tüm notlar bir kerede; sayfa uzunluğu sabit kalsın
 function noteHTML(n,i,t){
  const on=liked.has(n.id);
  const who=[n.nick||t.anon,n.fac?facLabel(n.fac):""].filter(Boolean).join(" · ");
@@ -626,7 +626,6 @@ document.addEventListener("click",e=>{
   if(API)post({action:"like",id}).catch(()=>{});return}
 });
 $("#more").addEventListener("click",more);
-try{new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more()},{rootMargin:"600px 0px"}).observe($("#more"))}catch(e){}
 $("#sort").addEventListener("change",render);
 $("#txt").addEventListener("input",e=>{$("#cc").textContent=e.target.value.length;store.set("sd-draft",e.target.value)});
 $("#again").addEventListener("click",()=>{$("#done").hidden=true;$("#f").hidden=false;$("#txt").focus()});
@@ -712,7 +711,7 @@ applyLang();load();
  b.onclick=()=>set(!R.classList.contains("mnOpen"));
  document.querySelector("#mnBack").onclick=()=>set(false);
  addEventListener("keydown",e=>{if(e.key==="Escape"&&R.classList.contains("mnOpen")){set(false);b.focus()}});
- pn.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();set(false);const t=document.querySelector(a.getAttribute("href"));if(t){let sm=true;try{sm=!matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}t.scrollIntoView({behavior:sm?"smooth":"auto",block:"start"})}});
+ pn.addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;e.preventDefault();set(false);const t=document.querySelector(a.getAttribute("href"));if(t){let sm=true;try{sm=!matchMedia("(prefers-reduced-motion: reduce)").matches}catch(x){}t.scrollIntoView({behavior:sm?"smooth":"auto",block:"start"});let n=0;const fix=()=>{const y=t.getBoundingClientRect().top;if(Math.abs(y-16)>6&&n++<3){t.scrollIntoView({behavior:"auto",block:"start"});setTimeout(fix,150)}};setTimeout(fix,sm?900:50)}});
 })();
 </script>
 </body>
