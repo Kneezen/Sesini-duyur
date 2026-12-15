@@ -375,7 +375,8 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .about .intro{font-size:18px;margin:0 0 14px;max-width:54ch}
 .about .intro2{color:var(--mute);margin:0;max-width:54ch}
 .pillars{display:grid;gap:14px}
-.pillRow{margin-top:clamp(28px,4vw,44px);max-width:720px}.pillRow.r{margin-left:auto}
+.pillars2{margin-top:clamp(28px,4vw,44px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.pillars2{grid-template-columns:minmax(0,1fr)}}
 .aboutGrid>div:last-child .intro2{margin-top:clamp(0px,6vw,64px)}
 .pill2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
 .pill2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cor)}
@@ -399,7 +400,7 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .mi b{display:block;font-size:19px}
 .mi .fk{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
 .mi .bl{display:block;font-size:13px;color:var(--mute);margin-top:6px;min-height:1.2em}
-.tNav{display:flex;gap:8px}.tNav button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;transition:transform .2s}
+.tNav{display:flex;gap:8px}.tNav button{width:42px;height:42px;display:grid;place-items:center;padding:0;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;transition:transform .2s}
 .tNav button:hover{transform:scale(1.1)}
 :root[data-skin=aurora] .ph,:root[data-skin=aurora] .pill2::before{background:linear-gradient(135deg,#a99bff,#2ee6c8)}:root[data-skin=aurora] .ph .av{color:#0c1630}
 :root[data-skin=pink] .ph,:root[data-skin=pink] .pill2::before{background:linear-gradient(135deg,#ff6fb5,#a98bff)}:root[data-skin=pink] .ph .av{color:#fff}
@@ -415,10 +416,9 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
    </div>
    <div><p class="intro2" data-t="abP2">Öğrenci temsilciliğini bir unvan olarak değil, bir köprü olarak görüyoruz. Amacımız öğrencilerin sesini dinlemek, bu sesi yönetime düzenli ve açık bir şekilde taşımak ve çözümü sizinle birlikte aramak.</p></div>
   </div>
-  <div class="pillRow"><div class="pill2"><h3 data-t="pv1h">Önce dinleriz</h3><p data-t="pv1p">Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. "Sesini Duyur" bu yüzden var.</p></div></div>
-  <div class="teamHead"><div><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div><div class="tNav"><button type="button" id="tPrev" aria-label="Geri">←</button><button type="button" id="tNext" aria-label="İleri">→</button></div></div>
+  <div class="teamHead"><div><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div><div class="tNav"><button type="button" id="tPrev" aria-label="Geri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tNext" aria-label="İleri"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></div>
   <div class="teamWrap"><div class="team" id="team"></div></div>
-  <div class="pillRow r"><div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div></div>
+  <div class="pillars2"><div class="pill2"><h3 data-t="pv1h">Önce dinleriz</h3><p data-t="pv1p">Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. "Sesini Duyur" bu yüzden var.</p></div><div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div></div>
  </div>
 </section>
 <section class="band ig" id="instagram">
