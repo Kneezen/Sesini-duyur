@@ -375,6 +375,8 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .about .intro{font-size:18px;margin:0 0 14px;max-width:54ch}
 .about .intro2{color:var(--mute);margin:0;max-width:54ch}
 .pillars{display:grid;gap:14px}
+.pillRow{margin-top:clamp(28px,4vw,44px);max-width:720px}.pillRow.r{margin-left:auto}
+.aboutGrid>div:last-child .intro2{margin-top:clamp(0px,6vw,64px)}
 .pill2{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 20px;position:relative;overflow:hidden}
 .pill2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--cor)}
 .pill2 h3{font-size:20px;margin-bottom:6px}.pill2 p{margin:0;color:var(--mute)}
@@ -410,15 +412,13 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
    <div>
     <h2 data-t="abT">Biz kimiz?</h2>
     <p class="intro" data-t="abP1">Team Orbit, TEDÜ'nün beş fakültesinden on öğrencinin bir araya geldiği bir ekip. Hepimiz bu okulda okuyoruz; turnike sırasında da, yemekhanede de, boş masa ararken de sizinle aynı yerdeyiz.</p>
-    <p class="intro2" data-t="abP2">Öğrenci temsilciliğini bir unvan olarak değil, bir köprü olarak görüyoruz. Amacımız öğrencilerin sesini dinlemek, bu sesi yönetime düzenli ve açık bir şekilde taşımak ve çözümü sizinle birlikte aramak.</p>
    </div>
-   <div class="pillars">
-    <div class="pill2"><h3 data-t="pv1h">Önce dinleriz</h3><p data-t="pv1p">Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. "Sesini Duyur" bu yüzden var.</p></div>
-    <div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div>
-   </div>
+   <div><p class="intro2" data-t="abP2">Öğrenci temsilciliğini bir unvan olarak değil, bir köprü olarak görüyoruz. Amacımız öğrencilerin sesini dinlemek, bu sesi yönetime düzenli ve açık bir şekilde taşımak ve çözümü sizinle birlikte aramak.</p></div>
   </div>
+  <div class="pillRow"><div class="pill2"><h3 data-t="pv1h">Önce dinleriz</h3><p data-t="pv1p">Ne yapacağımıza biz karar vermiyoruz, siz söylüyorsunuz. "Sesini Duyur" bu yüzden var.</p></div></div>
   <div class="teamHead"><div><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div><div class="tNav"><button type="button" id="tPrev" aria-label="Geri">←</button><button type="button" id="tNext" aria-label="İleri">→</button></div></div>
   <div class="teamWrap"><div class="team" id="team"></div></div>
+  <div class="pillRow r"><div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div></div>
  </div>
 </section>
 <section class="band ig" id="instagram">
