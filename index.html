@@ -380,14 +380,28 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
 .pill2 h3{font-size:20px;margin-bottom:6px}.pill2 p{margin:0;color:var(--mute)}
 .teamHead{margin:clamp(32px,5vw,56px) 0 16px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap}
 .teamHead h3{font-size:clamp(24px,3vw,32px)}.teamHead p{margin:0;color:var(--mute)}
-.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-.mem{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center}
-.av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font:400 26px "Archivo Black",sans-serif;background:var(--yel);color:var(--yelInk);border:3px solid var(--yelInk)}
-.mem b{display:block;font-size:17px}.mem span{display:block;font-size:13px;color:var(--mute);margin-top:2px;min-height:1.2em}
-:root[data-skin=aurora] .av,:root[data-skin=aurora] .pill2::before{background:linear-gradient(135deg,#a99bff,#2ee6c8);color:#0c1630;border-color:transparent}
-:root[data-skin=pink] .av,:root[data-skin=pink] .pill2::before{background:linear-gradient(135deg,#ff6fb5,#a98bff);color:#fff;border-color:transparent}
-@media(max-width:900px){.aboutGrid{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:480px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.teamWrap{position:relative;margin:0 calc(-1*clamp(16px,4vw,40px))}
+.team{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:10px clamp(16px,4vw,40px) 18px;cursor:grab;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.team::-webkit-scrollbar{display:none}.team.drag{cursor:grabbing}.team.drag .mem{pointer-events:none}
+.mem{flex:0 0 clamp(190px,22vw,230px);background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;user-select:none}
+.mem:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 18px 30px -14px rgba(0,0,0,.35)}
+.mem:nth-child(even):hover{transform:translateY(-8px) rotate(1deg)}
+.ph{aspect-ratio:4/5;position:relative;display:grid;place-items:center;overflow:hidden;background:var(--yel)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.mem:hover .ph img{transform:scale(1.06)}
+.ph .av{font:400 64px "Archivo Black",sans-serif;color:var(--yelInk);animation:bob 4s ease-in-out infinite}
+.mem:nth-child(3n+1) .av{animation-delay:-1.3s}.mem:nth-child(3n+2) .av{animation-delay:-2.6s}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.mi{padding:14px 16px 18px}
+.mi b{display:block;font-size:19px}
+.mi .fk{display:inline-block;margin-top:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);color:var(--ink)}
+.mi .bl{display:block;font-size:13px;color:var(--mute);margin-top:6px;min-height:1.2em}
+.tNav{display:flex;gap:8px}.tNav button{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer;transition:transform .2s}
+.tNav button:hover{transform:scale(1.1)}
+:root[data-skin=aurora] .ph,:root[data-skin=aurora] .pill2::before{background:linear-gradient(135deg,#a99bff,#2ee6c8)}:root[data-skin=aurora] .ph .av{color:#0c1630}
+:root[data-skin=pink] .ph,:root[data-skin=pink] .pill2::before{background:linear-gradient(135deg,#ff6fb5,#a98bff)}:root[data-skin=pink] .ph .av{color:#fff}
+@media(max-width:900px){.aboutGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mem{flex-basis:170px}.ph .av{font-size:52px}}
 </style>
 <section class="band about" id="biz">
  <div class="wrap">
@@ -402,8 +416,8 @@ textarea:focus,select:focus,input:focus{border-color:var(--ink);outline:none}
     <div class="pill2"><h3 data-t="pv3h">Birlikte çözeriz</h3><p data-t="pv3p">Her fakülteden, her sınıftan öğrencinin sesi eşit. Çözümü yönetimle kavga ederek değil, birlikte çalışarak ararız.</p></div>
    </div>
   </div>
-  <div class="teamHead"><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div>
-  <div class="team" id="team"></div>
+  <div class="teamHead"><div><h3 data-t="tmT">Ekibimiz</h3><p data-t="tmP">5 fakülte, 10 kişi, tek ses.</p></div><div class="tNav"><button type="button" id="tPrev" aria-label="Geri">←</button><button type="button" id="tNext" aria-label="İleri">→</button></div></div>
+  <div class="teamWrap"><div class="team" id="team"></div></div>
  </div>
 </section>
 <section class="band ig" id="instagram">
@@ -612,8 +626,41 @@ $("#igX").addEventListener("click",closeIgPop);$("#igLater").addEventListener("c
 $("#igPopBtn").addEventListener("click",()=>{store.set("sd-ig-followed",true);setTimeout(closeIgPop,300)});
 $("#igPop").addEventListener("click",e=>{if(e.target.id==="igPop"){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeIgPop()}});
 // Ekip: "f" alanına fakülte/bölüm yazılabilir
-const TEAM=[{n:"Ozan",f:"Eğitim · İngilizce Öğretmenliği"},{n:"Ülkü",f:""},{n:"Sima",f:""},{n:"Yağmur",f:""},{n:"Ata",f:""},{n:"Duru",f:""},{n:"İrem",f:""},{n:"Liva",f:""},{n:"Nazlı",f:""},{n:"Yavuz",f:""}];
-$("#team").innerHTML=TEAM.map(m=>`<div class="mem"><div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div><b>${esc(m.n)}</b><span>${esc(m.f)}</span></div>`).join("");
+// Ekip: foto = "foto/ozan.jpg" gibi dosya yolu (boşsa baş harf görünür)
+const TEAM=[
+ {n:"Ozan",fak:"Eğitim",bol:"İngilizce Öğretmenliği",foto:""},
+ {n:"Ülkü",fak:"",bol:"",foto:""},
+ {n:"Sima",fak:"",bol:"",foto:""},
+ {n:"Yağmur",fak:"",bol:"",foto:""},
+ {n:"Ata",fak:"",bol:"",foto:""},
+ {n:"Duru",fak:"",bol:"",foto:""},
+ {n:"İrem",fak:"",bol:"",foto:""},
+ {n:"Liva",fak:"",bol:"",foto:""},
+ {n:"Nazlı",fak:"",bol:"",foto:""},
+ {n:"Yavuz",fak:"",bol:"",foto:""}];
+(function(){
+ const box=$("#team");
+ const card=m=>`<div class="mem"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)}</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
+ const one=TEAM.map(card).join("");
+ box.innerHTML=one+one.replace(/class="mem"/g,'class="mem" aria-hidden="true"');
+ let still=false;try{still=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
+ let paused=false,vis=true,pos=0,down=false,sx=0,sl=0,moved=false,hold=0;
+ const half=()=>box.scrollWidth/2;
+ const wrap=()=>{const h=half();if(box.scrollLeft>=h)box.scrollLeft-=h;else if(box.scrollLeft<0)box.scrollLeft+=h;pos=box.scrollLeft};
+ if("IntersectionObserver" in window)new IntersectionObserver(e=>{vis=e[0].isIntersecting}).observe(box);
+ function tick(){if(!still&&!paused&&!down&&vis&&Date.now()>hold){pos+=.5;box.scrollLeft=pos;if(box.scrollLeft>=half()){pos-=half();box.scrollLeft=pos}}requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+ box.addEventListener("mouseenter",()=>paused=true);box.addEventListener("mouseleave",()=>paused=false);
+ box.addEventListener("touchstart",()=>{hold=Date.now()+1e9},{passive:true});
+ box.addEventListener("touchend",()=>{hold=Date.now()+2500},{passive:true});
+ box.addEventListener("scroll",()=>{if(down||Date.now()<hold)wrap()},{passive:true});
+ box.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;moved=false;sx=e.clientX;sl=box.scrollLeft});
+ addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;if(Math.abs(d)>4){moved=true;box.classList.add("drag")}box.scrollLeft=sl-d;wrap()});
+ addEventListener("pointerup",()=>{if(!down)return;down=false;box.classList.remove("drag");pos=box.scrollLeft});
+ const step=dir=>{const w=box.querySelector(".mem").offsetWidth+16;hold=Date.now()+3000;box.scrollBy({left:dir*w,behavior:still?"auto":"smooth"});setTimeout(()=>{wrap()},500)};
+ $("#tPrev").onclick=()=>{if(box.scrollLeft<300){box.scrollLeft+=half();pos=box.scrollLeft}step(-1)};
+ $("#tNext").onclick=()=>step(1);
+})();
 try{reveal(document.querySelectorAll("#biz .pill2,#biz .mem"),.06)}catch(e){}
 const draft=store.get("sd-draft","");if(draft){$("#txt").value=draft;$("#cc").textContent=draft.length}
 applyLang();load();
