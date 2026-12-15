@@ -640,7 +640,7 @@ const TEAM=[
  {n:"Yavuz",fak:"",bol:"",foto:""}];
 (function(){
  const box=$("#team");
- const card=m=>`<div class="mem"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)}</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
+ const card=m=>`<div class="mem"><div class="ph">${m.foto?`<img src="${esc(m.foto)}" alt="${esc(m.n)}" loading="lazy" draggable="false">`:`<div class="av" aria-hidden="true">${esc(m.n.charAt(0))}</div>`}</div><div class="mi"><b>${esc(m.n)}</b>${m.fak?`<span class="fk">${esc(m.fak)} Fakültesi</span>`:""}<span class="bl">${esc(m.bol||"")}</span></div></div>`;
  const one=TEAM.map(card).join("");
  box.innerHTML=one+one.replace(/class="mem"/g,'class="mem" aria-hidden="true"');
  let still=false;try{still=matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}
